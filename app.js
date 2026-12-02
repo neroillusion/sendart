@@ -8,11 +8,11 @@
 
   var I = {
     en: {
-      plan: "Plan:", seePlans: "See plans", none: "No plan", free: "Free", test: "Test mode (development store)", pv: "Show the live preview on the product photo", pvT: "Turn it off when shoppers only send a file (documents, references). Leave the print size empty to show only the maximum print size, without a quality rating.",
+      plan: "Plan:", seePlans: "See plans", none: "No plan", free: "Free", test: "Test mode (development store)", cShow: "Show this field", cAlways: "Always", cIf: "Only when…", cNot: "Hide when…", cField: "Field", cAny: "has an answer", cChecked: "is checked", cPick: "Answer is any of:", cNone: "Add a field above this one to use conditions.", cHint: "Conditions use the fields above this one.", nMin: "Minimum", nMax: "Maximum", nStep: "Step",
       choose: "Choose your plan to start", chooseT: "SendArt needs a plan before you can set up products. The Free plan costs nothing.", chooseBtn: "Choose a plan",
       start: "Get started in 3 steps", s1: "1. Set up a product", s1t: "Pick a product and add its fields, or use a template.",
       s2: "2. Turn on the block in your theme", s2t: "Add the “SendArt” block to your product page.", s2b: "Open theme editor",
-      s3: "3. Place a test order", s3t: "Upload a file and open the order: you’ll see the “SendArt” block with the preview.",
+      s3: "3. Place a test order", s3t: "Fill in the fields and open the order: you’ll see every answer and file in the “SendArt” block.",
       products: "Products", search: "Search", searchPh: "Product name", loading: "Loading…", pick: "Pick a product to set up its fields.",
       noProducts: "No products match that name.", fields1: "field", fieldsN: "fields", noFields: "No fields",
       title: "Title above the fields", titleOther: "Title in Spanish (for shoppers browsing in Spanish)", titleDef: "Customize your order", titlePh: "Personaliza tu pedido",
@@ -28,11 +28,11 @@
       types: { text: "Text", textarea: "Long text", number: "Number", select: "Dropdown", radio: "Single choice", checkbox: "Checkbox", date: "Date", color: "Color", file: "File upload" }
     },
     es: {
-      plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis", test: "Modo de prueba (tienda de desarrollo)", pv: "Mostrar la vista previa sobre la foto del producto", pvT: "Apágala si el cliente solo envía un archivo (documentos, referencias). Deja el tamaño de impresión vacío y solo verá el tamaño máximo, sin calificar la calidad.",
+      plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis", test: "Modo de prueba (tienda de desarrollo)", cShow: "Mostrar este campo", cAlways: "Siempre", cIf: "Solo si…", cNot: "Ocultar si…", cField: "Campo", cAny: "tiene respuesta", cChecked: "está marcado", cPick: "La respuesta es alguna de:", cNone: "Añade un campo arriba de este para usar condiciones.", cHint: "Las condiciones usan los campos que están arriba.", nMin: "Mínimo", nMax: "Máximo", nStep: "Intervalo",
       choose: "Escoge tu plan para empezar", chooseT: "SendArt necesita un plan antes de configurar productos. El plan Gratis no cuesta nada.", chooseBtn: "Escoger plan",
       start: "Empieza en 3 pasos", s1: "1. Configura un producto", s1t: "Elige un producto y añade sus campos o usa una plantilla.",
       s2: "2. Activa el bloque en tu tema", s2t: "Añade el bloque «SendArt» en la página de producto.", s2b: "Abrir editor de tema",
-      s3: "3. Haz un pedido de prueba", s3t: "Sube un archivo y abre la orden: verás el bloque «SendArt» con la vista previa.",
+      s3: "3. Haz un pedido de prueba", s3t: "Llena los campos y abre la orden: verás cada respuesta y archivo en el bloque «SendArt».",
       products: "Productos", search: "Buscar", searchPh: "Nombre del producto", loading: "Cargando…", pick: "Elige un producto para configurar sus campos.",
       noProducts: "No hay productos con ese nombre.", fields1: "campo", fieldsN: "campos", noFields: "Sin campos",
       title: "Título encima de los campos", titleOther: "Título en inglés (para clientes que compran en inglés)", titleDef: "Personaliza tu pedido", titlePh: "Customize your order",
@@ -58,6 +58,8 @@
       title: { en: "Title in Spanish (for shoppers browsing in Spanish)", es: "Título en español" }, tph: "Personaliza tu pedido",
       note: { en: "Leave it empty and Spanish shoppers will see the main text.", es: "Si lo dejas vacío, el cliente en español verá el texto principal." } }
   };
+  function rid() { return "f" + Math.random().toString(36).slice(2, 8); }
+  function ids(list) { (list || []).forEach(function (f) { if (!f.id) f.id = rid(); }); return list; }
   function fmt(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
 
   var PRE_LAUNCH = true;
@@ -69,25 +71,29 @@
   // Templates: label in the admin's language + translation for the other language
   function tf(o, en, es) { var a = L === "es" ? es : en, b = L === "es" ? en : es; var f = Object.assign({}, o, a); f.i18n = {}; f.i18n[OTHER] = b; return f; }
   var TEMPLATES = {
-    shirts: { en: "T-shirts", es: "Camisetas", f: [
-      tf({ type: "file", required: true, accept: ["png", "pdf", "svg", "ai"], printWidthIn: 12, printHeightIn: 14, minDPI: 150 }, { label: "Your design", help: "Transparent PNG or vector PDF/AI." }, { label: "Tu diseño", help: "PNG con fondo transparente o PDF/AI vectorial." }),
-      tf({ type: "select", required: true }, { label: "Placement", options: ["Front", "Back", "Front and back"] }, { label: "Ubicación", options: ["Frente", "Espalda", "Frente y espalda"] }),
-      tf({ type: "textarea", maxLength: 300 }, { label: "Notes" }, { label: "Notas" })] },
-    mugs: { en: "Mugs", es: "Tazas", f: [
-      tf({ type: "file", required: true, accept: ["png", "jpg", "pdf"], printWidthIn: 8.5, printHeightIn: 3.5, minDPI: 150 }, { label: "Image or logo" }, { label: "Imagen o logo" }),
-      tf({ type: "text", maxLength: 40 }, { label: "Name or phrase" }, { label: "Nombre o frase" })] },
-    signs: { en: "Signs", es: "Letreros", f: [
-      tf({ type: "file", required: true, accept: ["pdf", "ai", "eps", "svg", "png"], printWidthIn: 24, printHeightIn: 18, minDPI: 100 }, { label: "Sign artwork", help: "Vector PDF or AI preferred." }, { label: "Arte del letrero", help: "Preferible PDF o AI en vector." }),
-      tf({ type: "select" }, { label: "Finish", options: ["Matte", "Gloss"] }, { label: "Acabado", options: ["Mate", "Brillo"] }),
-      tf({ type: "date" }, { label: "Date you need it" }, { label: "Fecha que lo necesitas" })] },
-    engraving: { en: "Engraving", es: "Grabado", f: [
-      tf({ type: "text", required: true, maxLength: 30 }, { label: "Text to engrave" }, { label: "Texto a grabar" }),
-      tf({ type: "select" }, { label: "Font", options: ["Classic", "Modern", "Script"] }, { label: "Fuente", options: ["Clásica", "Moderna", "Script"] }),
-      tf({ type: "file", accept: ["svg", "ai", "pdf", "png"] }, { label: "Logo (optional)" }, { label: "Logo (opcional)" })] },
-    gifts: { en: "Gifts", es: "Regalos", f: [
-      tf({ type: "file", required: true, accept: ["jpg", "jpeg", "png"], printWidthIn: 8, printHeightIn: 10, minDPI: 150 }, { label: "Your photo" }, { label: "Tu foto" }),
-      tf({ type: "text", maxLength: 60 }, { label: "Message" }, { label: "Mensaje" }),
-      tf({ type: "checkbox", checkedValue: t.yes }, { label: "Gift wrap" }, { label: "Envolver para regalo" })] }
+    files: { en: "Receive files", es: "Recibir archivos", f: [
+      tf({ id: "fl1", type: "file", required: true, accept: ["png", "jpg", "pdf", "ai", "svg", "zip"] }, { label: "Your file", help: "Upload the file we should use for your order." }, { label: "Tu archivo", help: "Sube el archivo que usaremos para tu pedido." }),
+      tf({ id: "fl2", type: "textarea", maxLength: 500 }, { label: "Instructions" }, { label: "Instrucciones" })] },
+    text: { en: "Text or logo", es: "Texto o logo", f: [
+      tf({ id: "tx1", type: "radio", required: true }, { label: "What do you want to add?", options: ["Text", "Logo", "Text and logo"] }, { label: "¿Qué quieres añadir?", options: ["Texto", "Logo", "Texto y logo"] }),
+      tf({ id: "tx2", type: "text", required: true, maxLength: 40, showIf: { id: "tx1", v: "0|2" } }, { label: "Your text" }, { label: "Tu texto" }),
+      tf({ id: "tx3", type: "select", showIf: { id: "tx1", v: "0|2" } }, { label: "Font", options: ["Classic", "Modern", "Script"] }, { label: "Fuente", options: ["Clásica", "Moderna", "Script"] }),
+      tf({ id: "tx4", type: "file", required: true, accept: ["png", "svg", "ai", "pdf"], showIf: { id: "tx1", v: "1|2" } }, { label: "Your logo" }, { label: "Tu logo" })] },
+    size: { en: "Custom size", es: "Medidas", f: [
+      tf({ id: "sz1", type: "number", required: true, min: 1, step: 0.5 }, { label: "Width (in)" }, { label: "Ancho (pulg.)" }),
+      tf({ id: "sz2", type: "number", required: true, min: 1, step: 0.5 }, { label: "Height (in)" }, { label: "Alto (pulg.)" }),
+      tf({ id: "sz3", type: "select", required: true }, { label: "Material", options: ["Vinyl", "Canvas", "Other"] }, { label: "Material", options: ["Vinil", "Lona", "Otro"] }),
+      tf({ id: "sz4", type: "text", required: true, showIf: { id: "sz3", v: "2" } }, { label: "Which material?" }, { label: "¿Cuál material?" })] },
+    gift: { en: "Gift", es: "Regalo", f: [
+      tf({ id: "gf1", type: "text", maxLength: 40 }, { label: "Name" }, { label: "Nombre" }),
+      tf({ id: "gf2", type: "checkbox", checkedValue: t.yes }, { label: "Gift wrap" }, { label: "Envolver para regalo" }),
+      tf({ id: "gf3", type: "textarea", maxLength: 200, showIf: { id: "gf2" } }, { label: "Card message" }, { label: "Mensaje de la tarjeta" }),
+      tf({ id: "gf4", type: "date" }, { label: "Date you need it" }, { label: "Fecha que lo necesitas" })] },
+    shirts: { en: "Apparel", es: "Ropa", f: [
+      tf({ id: "sh1", type: "file", required: true, accept: ["png", "pdf", "svg", "ai"], printWidthIn: 12, printHeightIn: 14, minDPI: 150 }, { label: "Your design", help: "Transparent PNG or vector PDF/AI." }, { label: "Tu diseño", help: "PNG con fondo transparente o PDF/AI vectorial." }),
+      tf({ id: "sh2", type: "select", required: true }, { label: "Placement", options: ["Front", "Back", "Front and back"] }, { label: "Ubicación", options: ["Frente", "Espalda", "Frente y espalda"] }),
+      tf({ id: "sh3", type: "checkbox", checkedValue: t.yes }, { label: "Add a name on the back" }, { label: "Añadir nombre en la espalda" }),
+      tf({ id: "sh4", type: "text", required: true, maxLength: 20, showIf: { id: "sh3" } }, { label: "Name" }, { label: "Nombre" })] }
   };
 
   var S = { plan: "none", shop: "", installId: null, products: [], current: null, fields: [], title: "", titleOther: "" };
@@ -161,7 +167,7 @@
   function open(p) {
     S.current = p; var cfg = {};
     try { cfg = p.metafield ? JSON.parse(p.metafield.value) : {}; } catch (e) {}
-    S.fields = cfg.fields || []; S.title = cfg.title || t.titleDef;
+    S.fields = ids(cfg.fields || []); S.title = cfg.title || t.titleDef;
     S.extraI18n = cfg.i18n || {};
     var has = function (k) { return (cfg.i18n && cfg.i18n[k]) || (cfg.fields || []).some(function (f) { return f.i18n && f.i18n[k]; }); };
     OTHER = has("en") ? "en" : has("es") ? "es" : DEF_OTHER;
@@ -183,13 +189,46 @@
     $("editor").innerHTML = h;
     $("ftitle").oninput = function (e) { S.title = e.target.value; };
     $("ftitleO").oninput = function (e) { S.titleOther = e.target.value; };
-    document.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { OTHER = DEF_OTHER; S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].f)); renderEditorKeep(); }; });
-    $("add").onclick = function () { S.fields.push({ type: "text", label: "", required: false }); renderFields(); };
+    document.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { OTHER = DEF_OTHER; S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].f)); var map = {}; S.fields.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; }); S.fields.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; }); renderEditorKeep(); }; });
+    $("add").onclick = function () { S.fields.push({ id: rid(), type: "text", label: "", required: false }); renderFields(); };
     $("save").onclick = save;
     renderFields();
   }
 
   function renderEditorKeep() { var f = S.fields; renderEditor(); S.fields = f; renderFields(); }
+
+  // Conditional logic: a field can depend on any field above it (option indexes work in both languages)
+  function condHtml(f, i) {
+    var prev = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && (p.label || "").trim(); });
+    var c = f.showIf || {}, mode = !c.id ? "" : c.not ? "not" : "if";
+    if (c.id && !prev.some(function (p) { return p.id === c.id; })) { mode = ""; }
+    var h = '<div class="full cond"><label>' + esc(t.cShow) + ' <select data-cm><option value="">' + esc(t.cAlways) + '</option>' +
+      (prev.length ? '<option value="if"' + (mode === "if" ? " selected" : "") + ">" + esc(t.cIf) + '</option><option value="not"' + (mode === "not" ? " selected" : "") + ">" + esc(t.cNot) + "</option>" : "") + "</select></label>";
+    if (!prev.length) return h + '<p class="muted" style="margin:4px 0 0">' + esc(i ? t.cHint : t.cNone) + "</p></div>";
+    if (mode) {
+      var src = prev.filter(function (p) { return p.id === c.id; })[0];
+      h += ' <label>' + esc(t.cField) + ' <select data-cf>' + prev.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === c.id ? " selected" : "") + ">" + esc(p.label) + "</option>"; }).join("") + "</select></label>";
+      if (src.type === "select" || src.type === "radio") {
+        var sel = c.v ? String(c.v).split("|") : [];
+        h += '<p class="muted" style="margin:6px 0 4px">' + esc(t.cPick) + '</p><div class="row">' + (src.options || []).map(function (o, j) {
+          return '<label class="chk"><input type="checkbox" data-cv="' + j + '"' + (sel.indexOf(String(j)) >= 0 ? " checked" : "") + "> " + esc(o) + "</label>"; }).join("") + "</div>";
+      } else h += ' <span class="muted">' + esc(src.type === "checkbox" ? t.cChecked : t.cAny) + "</span>";
+    }
+    return h + "</div>";
+  }
+  function condWire(d, f) {
+    var m = d.querySelector("[data-cm]"), cf = d.querySelector("[data-cf]");
+    if (m) m.onchange = function () {
+      if (!m.value) delete f.showIf;
+      else { var i = S.fields.indexOf(f), first = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && (p.label || "").trim(); }).pop(); f.showIf = { id: (f.showIf && f.showIf.id) || first.id }; if (m.value === "not") f.showIf.not = true; }
+      renderFields();
+    };
+    if (cf) cf.onchange = function () { f.showIf = { id: cf.value, not: f.showIf && f.showIf.not || undefined }; renderFields(); };
+    d.querySelectorAll("[data-cv]").forEach(function (x) { x.onchange = function () {
+      var v = Array.prototype.map.call(d.querySelectorAll("[data-cv]:checked"), function (y) { return y.dataset.cv; }).join("|");
+      if (v) f.showIf.v = v; else delete f.showIf.v;
+    }; });
+  }
 
   function renderFields() {
     var box = $("flist"); box.innerHTML = "";
@@ -202,6 +241,7 @@
         '<label class="chk" style="align-self:end"><input type="checkbox" data-k="required"' + (f.required ? " checked" : "") + "> " + esc(t.req) + "</label>" +
         '<label class="full">' + esc(t.help) + '<input data-k="help" value="' + esc(f.help) + '"></label>';
       if (f.type === "select" || f.type === "radio") h += '<label class="full">' + esc(t.opts) + '<input data-k="options" value="' + esc((f.options || []).join(", ")) + '"></label>';
+      if (f.type === "number") h += "<label>" + esc(t.nMin) + '<input type="number" step="any" data-k="min" value="' + esc(f.min) + '"></label><label>' + esc(t.nMax) + '<input type="number" step="any" data-k="max" value="' + esc(f.max) + '"></label><label>' + esc(t.nStep) + '<input type="number" step="any" min="0" data-k="step" value="' + esc(f.step) + '"></label>';
       if (f.type === "text" || f.type === "textarea") h += "<label>" + esc(t.maxc) + '<input type="number" min="1" data-k="maxLength" value="' + esc(f.maxLength) + '"></label>';
       if (f.type === "file") {
         h += '<div class="full"><p class="muted" style="margin:0 0 6px">' + esc(t.ftypes) + '</p><div class="row">' + FILE_TYPES.map(function (k) {
@@ -210,8 +250,7 @@
           "<label>" + esc(t.pw) + '<input type="number" step="0.1" min="0" data-k="printWidthIn" value="' + esc(f.printWidthIn) + '"></label>' +
           "<label>" + esc(t.ph) + '<input type="number" step="0.1" min="0" data-k="printHeightIn" value="' + esc(f.printHeightIn) + '"></label>' +
           "<label>" + esc(t.dpi) + '<input type="number" min="50" max="600" data-k="minDPI" value="' + esc(f.minDPI || 150) + '"></label>' +
-          '<p class="muted full" style="margin:0">' + esc(t.dpiT) + "</p>" +
-          '<label class="chk full"><input type="checkbox" data-k="preview"' + (f.preview !== false ? " checked" : "") + "> " + esc(t.pv) + '</label><p class="muted full" style="margin:0">' + esc(t.pvT) + "</p>";
+          '<p class="muted full" style="margin:0">' + esc(t.dpiT) + "</p>";
       }
       var o = (f.i18n && f.i18n[OTHER]) || {};
       h += '<details class="full"' + (o.label ? "" : " open") + "><summary>" + esc(OL[OTHER].head[L]) + '</summary><div class="grid-en">' +
@@ -219,13 +258,14 @@
         "<label>" + esc(OL[OTHER].help) + '<input data-o="help" value="' + esc(o.help) + '"></label>' +
         ((f.type === "select" || f.type === "radio") ? '<label class="full">' + esc(OL[OTHER].opts) + '<input data-o="options" value="' + esc((o.options || []).join(", ")) + '"></label>' : "") +
         '</div><p class="muted" style="margin:6px 0 0">' + esc(OL[OTHER].note[L]) + "</p></details>";
+      h += condHtml(f, i);
       h += '<div class="row"><button type="button" data-mv="-1" aria-label="' + esc(t.up) + '">↑</button><button type="button" data-mv="1" aria-label="' + esc(t.down) + '">↓</button><span style="flex:1"></span><button type="button" class="danger" data-rm>' + esc(t.remove) + "</button></div>";
       d.innerHTML = h;
       d.querySelectorAll("[data-k]").forEach(function (inp) {
         inp.addEventListener(inp.tagName === "SELECT" || inp.type === "checkbox" ? "change" : "input", function () {
           var k = inp.dataset.k, v = inp.type === "checkbox" ? inp.checked : inp.value;
           if (k === "options") v = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-          if (["maxLength", "maxMB", "printWidthIn", "printHeightIn", "minDPI"].indexOf(k) >= 0) v = v === "" ? undefined : Number(v);
+          if (["maxLength", "maxMB", "printWidthIn", "printHeightIn", "minDPI", "min", "max", "step"].indexOf(k) >= 0) v = v === "" ? undefined : Number(v);
           f[k] = v; if (k === "type") renderFields();
         });
       });
@@ -238,6 +278,7 @@
       });
       d.querySelectorAll("[data-acc]").forEach(function (c) { c.onchange = function () { f.accept = Array.prototype.map.call(d.querySelectorAll("[data-acc]:checked"), function (x) { return x.dataset.acc; }); }; });
       d.querySelectorAll("[data-mv]").forEach(function (b) { b.onclick = function () { var j = i + Number(b.dataset.mv); if (j < 0 || j >= S.fields.length) return; var x = S.fields[i]; S.fields[i] = S.fields[j]; S.fields[j] = x; renderFields(); }; });
+      condWire(d, f);
       d.querySelector("[data-rm]").onclick = function () { S.fields.splice(i, 1); renderFields(); };
       box.appendChild(d);
     });
@@ -248,6 +289,11 @@
     var clean = S.fields.filter(function (f) { return (f.label || "").trim(); }).map(function (f) {
       var o = {}; Object.keys(f).forEach(function (k) { if (f[k] !== undefined && f[k] !== "" && f[k] !== false) o[k] = f[k]; });
       if (o.maxMB) o.maxMB = Math.min(o.maxMB, lim.mb);
+      if (o.showIf) {
+        var i = S.fields.indexOf(f), src = S.fields.slice(0, i).filter(function (p) { return p.id === o.showIf.id && p.type !== "file"; })[0];
+        if (!src) delete o.showIf;
+        else { o.showIf = { id: src.id, v: (src.type === "select" || src.type === "radio") ? o.showIf.v : undefined, not: o.showIf.not || undefined }; }
+      }
       if (o.i18n) { Object.keys(o.i18n).forEach(function (k) { if (!Object.keys(o.i18n[k] || {}).length) delete o.i18n[k]; }); if (!Object.keys(o.i18n).length) delete o.i18n; }
       return o;
     });
