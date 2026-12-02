@@ -8,7 +8,7 @@
 
   var I = {
     en: {
-      plan: "Plan:", seePlans: "See plans", none: "No plan", free: "Free",
+      plan: "Plan:", seePlans: "See plans", none: "No plan", free: "Free", test: "Test mode (development store)", pv: "Show the live preview on the product photo", pvT: "Turn it off when shoppers only send a file (documents, references). Leave the print size empty to show only the maximum print size, without a quality rating.",
       choose: "Choose your plan to start", chooseT: "SendArt needs a plan before you can set up products. The Free plan costs nothing.", chooseBtn: "Choose a plan",
       start: "Get started in 3 steps", s1: "1. Set up a product", s1t: "Pick a product and add its fields, or use a template.",
       s2: "2. Turn on the block in your theme", s2t: "Add the “SendArt” block to your product page.", s2b: "Open theme editor",
@@ -28,7 +28,7 @@
       types: { text: "Text", textarea: "Long text", number: "Number", select: "Dropdown", radio: "Single choice", checkbox: "Checkbox", date: "Date", color: "Color", file: "File upload" }
     },
     es: {
-      plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis",
+      plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis", test: "Modo de prueba (tienda de desarrollo)", pv: "Mostrar la vista previa sobre la foto del producto", pvT: "Apágala si el cliente solo envía un archivo (documentos, referencias). Deja el tamaño de impresión vacío y solo verá el tamaño máximo, sin calificar la calidad.",
       choose: "Escoge tu plan para empezar", chooseT: "SendArt necesita un plan antes de configurar productos. El plan Gratis no cuesta nada.", chooseBtn: "Escoger plan",
       start: "Empieza en 3 pasos", s1: "1. Configura un producto", s1t: "Elige un producto y añade sus campos o usa una plantilla.",
       s2: "2. Activa el bloque en tu tema", s2t: "Añade el bloque «SendArt» en la página de producto.", s2b: "Abrir editor de tema",
@@ -60,6 +60,7 @@
   };
   function fmt(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
 
+  var PRE_LAUNCH = true;
   var LIMITS = { none: { fields: 0, mb: 25 }, free: { fields: 3, mb: 25 }, pro: { fields: 99, mb: 100 }, business: { fields: 99, mb: 100 } };
   var PLAN_LABEL = { none: t.none, free: t.free, pro: "Pro", business: "Business" };
   var TYPES = ["text", "textarea", "number", "select", "radio", "checkbox", "date", "color", "file"];
@@ -108,13 +109,16 @@
 
   async function start() {
     try { await fetch(BACKEND + "/api/session", { headers: { Authorization: "Bearer " + (await shopify.idToken()) } }); } catch (e) { /* panel keeps working */ }
-    var d = await gql("{ shop { myshopifyDomain } currentAppInstallation { id activeSubscriptions { name status } } }");
+    var d = await gql("{ shop { myshopifyDomain plan { partnerDevelopment } } currentAppInstallation { id activeSubscriptions { name status } } }");
     S.shop = d.shop.myshopifyDomain; S.installId = d.currentAppInstallation.id;
     var sub = (d.currentAppInstallation.activeSubscriptions || []).filter(function (s) { return s.status === "ACTIVE"; })[0];
     var n = sub ? sub.name.toLowerCase() : "";
     // Every plan (including Free) comes from Shopify's billing: no active subscription = no plan yet
     S.plan = !sub ? "none" : /business/.test(n) ? "business" : /pro/.test(n) ? "pro" : "free";
-    $("plan").textContent = PLAN_LABEL[S.plan];
+    // Before launch the managed plans do not exist yet: development stores get every feature to test. Set PRE_LAUNCH = false before submitting.
+    var testMode = PRE_LAUNCH && !sub && d.shop.plan && d.shop.plan.partnerDevelopment;
+    if (testMode) S.plan = "business";
+    $("plan").textContent = testMode ? t.test : PLAN_LABEL[S.plan];
     var handle = S.shop.replace(".myshopify.com", "");
     var plansUrl = "https://admin.shopify.com/store/" + handle + "/charges/sendart/pricing_plans";
     $("plansBtn").href = plansUrl;
@@ -206,7 +210,8 @@
           "<label>" + esc(t.pw) + '<input type="number" step="0.1" min="0" data-k="printWidthIn" value="' + esc(f.printWidthIn) + '"></label>' +
           "<label>" + esc(t.ph) + '<input type="number" step="0.1" min="0" data-k="printHeightIn" value="' + esc(f.printHeightIn) + '"></label>' +
           "<label>" + esc(t.dpi) + '<input type="number" min="50" max="600" data-k="minDPI" value="' + esc(f.minDPI || 150) + '"></label>' +
-          '<p class="muted full" style="margin:0">' + esc(t.dpiT) + "</p>";
+          '<p class="muted full" style="margin:0">' + esc(t.dpiT) + "</p>" +
+          '<label class="chk full"><input type="checkbox" data-k="preview"' + (f.preview !== false ? " checked" : "") + "> " + esc(t.pv) + '</label><p class="muted full" style="margin:0">' + esc(t.pvT) + "</p>";
       }
       var o = (f.i18n && f.i18n[OTHER]) || {};
       h += '<details class="full"' + (o.label ? "" : " open") + "><summary>" + esc(OL[OTHER].head[L]) + '</summary><div class="grid-en">' +
