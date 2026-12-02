@@ -189,7 +189,9 @@
     $("editor").innerHTML = h;
     $("ftitle").oninput = function (e) { S.title = e.target.value; };
     $("ftitleO").oninput = function (e) { S.titleOther = e.target.value; };
-    document.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { OTHER = DEF_OTHER; S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].f)); var map = {}; S.fields.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; }); S.fields.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; }); renderEditorKeep(); }; });
+    document.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].f));
+      // Keep the product's main language: if it was set up in the other language, swap the template texts
+      if (OTHER !== DEF_OTHER) S.fields.forEach(function (f) { var tr = f.i18n[DEF_OTHER], mine = {}; ["label", "help", "options"].forEach(function (k) { if (f[k] != null) mine[k] = f[k]; if (tr[k] != null) f[k] = tr[k]; else delete f[k]; }); f.i18n = {}; f.i18n[OTHER] = mine; }); var map = {}; S.fields.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; }); S.fields.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; }); renderEditorKeep(); }; });
     $("add").onclick = function () { S.fields.push({ id: rid(), type: "text", label: "", required: false }); renderFields(); };
     $("save").onclick = save;
     renderFields();
