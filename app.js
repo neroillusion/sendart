@@ -72,7 +72,7 @@
   function open(p) {
     S.current = p; var cfg = {};
     try { cfg = p.metafield ? JSON.parse(p.metafield.value) : {}; } catch (e) {}
-    S.fields = cfg.fields || []; S.title = cfg.title || "Personaliza tu pedido";
+    S.fields = cfg.fields || []; S.title = cfg.title || "Personaliza tu pedido"; S.titleEn = (cfg.i18n && cfg.i18n.en && cfg.i18n.en.title) || "";
     document.querySelectorAll(".prod").forEach(function (b, i) { b.classList.toggle("sel", S.products[i] === p); });
     renderEditor();
   }
@@ -81,6 +81,7 @@
     var lim = LIMITS[S.plan];
     var h = '<h2>' + esc(S.current.title) + '</h2>' +
       '<label>Título encima de los campos<input id="ftitle" value="' + esc(S.title) + '"></label>' +
+      '<label>Título en inglés (para clientes que compran en inglés)<input id="ftitleEn" value="' + esc(S.titleEn) + '" placeholder="Customize your order"></label>' +
       '<div><p class="muted" style="margin-bottom:8px">Plantillas rápidas:</p><div class="tpls">' + Object.keys(TEMPLATES).map(function (k) { return '<button type="button" data-tpl="' + k + '">' + k + '</button>'; }).join("") + '</div></div>' +
       '<div id="flist" style="display:flex;flex-direction:column;gap:12px"></div>' +
       '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="add">+ Añadir campo</button><span style="flex:1"></span>' +
@@ -88,6 +89,7 @@
       (S.plan === "free" ? '<p class="muted">Plan Gratis: hasta ' + lim.fields + ' campos por producto y archivos de hasta ' + lim.mb + ' MB. <a href="' + $("plansBtn").href + '" target="_top">Mejora tu plan</a> para campos ilimitados y archivos de 100 MB.</p>' : "");
     $("editor").innerHTML = h;
     $("ftitle").oninput = function (e) { S.title = e.target.value; };
+    $("ftitleEn").oninput = function (e) { S.titleEn = e.target.value; };
     document.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl])); renderFields(); }; });
     $("add").onclick = function () { S.fields.push({ type: "text", label: "", required: false }); renderFields(); };
     $("save").onclick = save;
@@ -115,6 +117,12 @@
           '<label>DPI mínimo<input type="number" min="50" max="600" data-k="minDPI" value="' + esc(f.minDPI || 150) + '"></label>' +
           '<p class="muted full" style="margin:0">Con el tamaño de impresión, SendArt avisa al cliente si su imagen se verá borrosa.</p>';
       }
+      var en = (f.i18n && f.i18n.en) || {};
+      h += '<details class="full"' + (en.label ? "" : " open") + '><summary>Versión en inglés · English</summary><div class="grid-en">' +
+        '<label>Field name<input data-en="label" value="' + esc(en.label) + '" placeholder="Your design"></label>' +
+        '<label>Help text<input data-en="help" value="' + esc(en.help) + '"></label>' +
+        ((f.type === "select" || f.type === "radio") ? '<label class="full">Options (comma separated)<input data-en="options" value="' + esc((en.options || []).join(", ")) + '"></label>' : "") +
+        '</div><p class="muted" style="margin:6px 0 0">Si lo dejas vacío, el cliente en inglés verá el texto en español.</p></details>';
       h += '<div class="row"><button type="button" data-mv="-1" aria-label="Subir campo">↑</button><button type="button" data-mv="1" aria-label="Bajar campo">↓</button><span style="flex:1"></span><button type="button" class="danger" data-rm>Quitar</button></div>';
       d.innerHTML = h;
       d.querySelectorAll("[data-k]").forEach(function (inp) {
@@ -123,6 +131,13 @@
           if (k === "options") v = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
           if (["maxLength", "maxMB", "printWidthIn", "printHeightIn", "minDPI"].indexOf(k) >= 0) v = v === "" ? undefined : Number(v);
           f[k] = v; if (k === "type") renderFields();
+        });
+      });
+      d.querySelectorAll("[data-en]").forEach(function (inp) {
+        inp.addEventListener("input", function () {
+          var k = inp.dataset.en, v = inp.value; f.i18n = f.i18n || {}; f.i18n.en = f.i18n.en || {};
+          if (k === "options") v = v.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+          if (v === "" || (Array.isArray(v) && !v.length)) delete f.i18n.en[k]; else f.i18n.en[k] = v;
         });
       });
       d.querySelectorAll("[data-acc]").forEach(function (c) { c.onchange = function () { f.accept = Array.prototype.map.call(d.querySelectorAll("[data-acc]:checked"), function (x) { return x.dataset.acc; }); }; });
@@ -136,14 +151,16 @@
     var lim = LIMITS[S.plan];
     var clean = S.fields.filter(function (f) { return (f.label || "").trim(); }).map(function (f) {
       var o = {}; Object.keys(f).forEach(function (k) { if (f[k] !== undefined && f[k] !== "" && f[k] !== false) o[k] = f[k]; });
-      if (o.maxMB) o.maxMB = Math.min(o.maxMB, lim.mb); return o;
+      if (o.maxMB) o.maxMB = Math.min(o.maxMB, lim.mb);
+      if (o.i18n && o.i18n.en && !Object.keys(o.i18n.en).length) delete o.i18n;
+      return o;
     });
     if (clean.length > lim.fields) return toast("Tu plan permite " + lim.fields + " campos por producto.");
     if (clean.some(function (f) { return (f.type === "select" || f.type === "radio") && !(f.options || []).length; })) return toast("Añade opciones a los desplegables.");
     var btn = $("save"); btn.disabled = true;
     try {
       var r = await gql("mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ message } } }",
-        { m: [{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: JSON.stringify({ v: 1, title: S.title, fields: clean }) }] });
+        { m: [{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: JSON.stringify(Object.assign({ v: 1, title: S.title, fields: clean }, S.titleEn.trim() ? { i18n: { en: { title: S.titleEn.trim() } } } : {})) }] });
       var errs = r.metafieldsSet.userErrors; if (errs.length) throw new Error(errs[0].message);
       toast("Campos guardados"); await loadProducts($("q").value);
       var p = S.products.filter(function (x) { return x.id === S.current.id; })[0]; if (p) open(p);
