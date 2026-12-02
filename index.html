@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,6 +35,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .chk{flex-direction:row;align-items:center;gap:8px;font-size:14px}.chk input{width:auto;min-height:auto}
 .tpls{display:flex;gap:8px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px}
 .empty{padding:28px;text-align:center;color:var(--mu);border:1px dashed #C9C7BF;border-radius:12px}
+.nopl{border-color:var(--v);background:#F3F1FF}[hidden]{display:none!important}
 .made{text-align:center;color:var(--mu);font-size:12px}
 .field details{border-top:1px dashed var(--line);padding-top:10px}.field summary{cursor:pointer;font-weight:600;font-size:13px}.grid-en{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}.grid-en .full{grid-column:1/-1}
 </style>
@@ -44,30 +45,38 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <header>
     <svg width="28" height="36" viewBox="12 4 42 56" aria-hidden="true"><path d="M16 4H40L54 18V56Q54 60 50 60H16Q12 60 12 56V8Q12 4 16 4Z" fill="#4B38F0"/><path d="M40 4V14Q40 18 44 18H54Z" fill="#C8F23A"/><path d="M33 49V29M24 38 33 29 42 38" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
     <h1>Send<span>Art</span></h1>
-    <div class="plan"><span>Plan:</span><span class="pill" id="plan">…</span><a class="btn" id="plansBtn" href="#" target="_top">Ver planes</a></div>
+    <div class="plan"><span data-i="plan">Plan:</span><span class="pill" id="plan">…</span><a class="btn" id="plansBtn" href="#" target="_top" data-i="seePlans">See plans</a></div>
   </header>
 
+  <section class="card nopl" id="nopl" hidden>
+    <h2 data-i="choose">Choose your plan to start</h2>
+    <p class="muted" data-i="chooseT"></p>
+    <div><a class="btn primary" id="nopl-btn" href="#" target="_top" data-i="chooseBtn">Choose a plan</a></div>
+  </section>
+
+  <div id="main">
   <section class="card" id="setup">
-    <h2>Empieza en 3 pasos</h2>
+    <h2 data-i="start">Get started in 3 steps</h2>
     <div class="steps">
-      <div class="step" id="s1"><b>1. Configura un producto</b><span class="muted">Elige un producto y añade sus campos o usa una plantilla.</span></div>
-      <div class="step" id="s2"><b>2. Activa el bloque en tu tema</b><span class="muted">Añade el bloque «SendArt» en la página de producto.</span><a class="btn" id="themeBtn" href="#" target="_top">Abrir editor de tema</a></div>
-      <div class="step" id="s3"><b>3. Haz un pedido de prueba</b><span class="muted">Sube un archivo y revisa la orden: verás el bloque «SendArt Archivos».</span></div>
+      <div class="step" id="s1"><b data-i="s1"></b><span class="muted" data-i="s1t"></span></div>
+      <div class="step" id="s2"><b data-i="s2"></b><span class="muted" data-i="s2t"></span><a class="btn" id="themeBtn" href="#" target="_top" data-i="s2b"></a></div>
+      <div class="step" id="s3"><b data-i="s3"></b><span class="muted" data-i="s3t"></span></div>
     </div>
   </section>
 
   <div class="grid">
     <section class="card">
-      <h2>Productos</h2>
-      <label>Buscar<input id="q" type="search" placeholder="Nombre del producto"></label>
-      <div class="plist" id="plist"><p class="muted">Cargando…</p></div>
+      <h2 data-i="products"></h2>
+      <label><span data-i="search"></span><input id="q" type="search" data-ip="searchPh"></label>
+      <div class="plist" id="plist"><p class="muted" data-i="loading"></p></div>
     </section>
     <section class="card" id="editor">
-      <div class="empty">Elige un producto para configurar sus campos.</div>
+      <div class="empty" data-i="pick"></div>
     </section>
   </div>
-  <p class="made">SendArt · <a href="https://sendart.divine-dust-049c.workers.dev/support" target="_blank">Soporte</a> · <a href="https://sendart.divine-dust-049c.workers.dev/privacy" target="_blank">Privacidad</a></p>
+  </div>
+  <p class="made">SendArt · <a href="https://sendart.divine-dust-049c.workers.dev/support" target="_blank" data-i="support">Support</a> · <a href="https://sendart.divine-dust-049c.workers.dev/privacy" target="_blank" data-i="privacy">Privacy</a></p>
 </div>
-<script src="./app.js?v=2"></script>
+<script src="./app.js?v=3"></script>
 </body>
 </html>
