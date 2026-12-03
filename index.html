@@ -12,14 +12,14 @@
 <style>
 :root{--v:#4B38F0;--vd:#2E1FC2;--lime:#C8F23A;--ink:#121226;--mu:#5A5A70;--line:#E3E1DA;--bg:#F6F5F1;--ok:#1F7A3A;--err:#B42318}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:20px}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:20px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin:0;font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.02em}header h1 span{color:var(--v)}
 .plan{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}.pill{padding:4px 10px;border-radius:999px;background:#EFEDFF;color:var(--vd);font-weight:600}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .card h2{margin:0;font:700 18px "Space Grotesk",sans-serif}.muted{color:var(--mu);font-size:14px;margin:0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
 .step b{font-size:14px}.step.done{border-color:#BFE3C4;background:#F4FBF4}
-.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+.grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.grid,.steps{grid-template-columns:1fr}}
 input,select,textarea{font:inherit;min-height:40px;padding:8px 10px;border:1px solid #C9C7BF;border-radius:8px;background:#fff;color:var(--ink);width:100%}
 label{font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:4px}
@@ -46,6 +46,26 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .oimg{display:flex;gap:6px;align-items:center}.oimg img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none}.oimg .btn{min-height:36px;padding:0 10px;font-size:13px;flex:none}
 .opts>button{align-self:flex-start}.prod.store{border:1px dashed var(--line)}.prod .ph{display:grid;place-items:center;font-size:18px}
 @media(max-width:820px){.orow{grid-template-columns:1fr 1fr}.ohead{display:none}}
+.shell{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:16px;display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px}
+.side button{justify-content:flex-start;gap:10px;border:0;background:none;width:100%;min-height:44px;font-weight:500}
+.side button:hover{background:var(--bg)}.side button.on{background:#EFEDFF;color:var(--vd)}.side button.on b{font-weight:700}
+.pages,.page{display:flex;flex-direction:column;gap:20px;min-width:0}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feats div{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--line);border-radius:12px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}.tabs button{border:0;border-radius:10px 10px 0 0;background:none;min-height:42px;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--vd);border-bottom-color:var(--v)}.tabs .cnt{background:var(--bg);border-radius:999px;padding:0 7px;font-size:12px;color:var(--mu)}
+.tab{display:flex;flex-direction:column;gap:14px}
+.fcard{border:1px solid var(--line);border-radius:12px;background:#fff}.fcard.open{border-color:#C9C3FF;box-shadow:0 6px 18px -12px rgba(75,56,240,.5)}
+.fhead{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:0;background:none;border-radius:12px;text-align:left;font-weight:500}
+.fhead .num{flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;color:var(--mu)}
+.fhead .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhead .nm.ph{color:var(--mu);font-weight:400}
+.badge{flex:none;padding:2px 8px;border-radius:999px;background:var(--bg);font-size:12px;color:var(--mu);font-weight:500}.badge.p{background:#EFEDFF;color:var(--vd)}.badge.r{background:#FFF1EF;color:var(--err)}
+.fhead .chev{flex:none;width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);transition:transform .2s;margin:0 4px}
+.fcard.open .chev{transform:rotate(225deg)}.fcard .field{border:0;border-top:1px dashed var(--line);border-radius:0 0 12px 12px}
+.fcard.in{margin-left:18px}.fhead .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#C9C7BF;margin:0 8px}.fcard.sec{background:#F7F6FF;border-color:#D9D4FF}.fcard.sec .num{background:var(--v);color:#fff}
+.savebar{position:sticky;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;box-shadow:0 6px 20px -12px rgba(0,0,0,.25)}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}}
+@media(max-width:820px){.shell{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow:auto}.side button b{display:none}.feats{grid-template-columns:1fr}}
 .cond{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.cond label{flex-direction:row;align-items:center;gap:8px;display:inline-flex}.cond select{width:auto}.cond .row,.cond p{flex-basis:100%}
 </style>
 </head>
@@ -63,29 +83,58 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div><a class="btn primary" id="nopl-btn" href="#" target="_top" data-i="chooseBtn">Choose a plan</a></div>
   </section>
 
-  <div id="main">
-  <section class="card" id="setup">
-    <h2 data-i="start">Get started in 3 steps</h2>
-    <div class="steps">
-      <div class="step" id="s1"><b data-i="s1"></b><span class="muted" data-i="s1t"></span></div>
-      <div class="step" id="s2"><b data-i="s2"></b><span class="muted" data-i="s2t"></span><a class="btn" id="themeBtn" href="#" target="_top" data-i="s2b"></a></div>
-      <div class="step" id="s3"><b data-i="s3"></b><span class="muted" data-i="s3t"></span></div>
-    </div>
-  </section>
-
-  <div class="grid">
-    <section class="card">
-      <h2 data-i="products"></h2>
-      <label><span data-i="search"></span><input id="q" type="search" data-ip="searchPh"></label>
-      <div class="plist" id="plist"><p class="muted" data-i="loading"></p></div>
+  <div id="main" class="shell">
+  <nav class="side" aria-label="SendArt">
+    <button type="button" data-nav="home" class="on"><span>🏠</span><b data-i="navHome"></b></button>
+    <button type="button" data-nav="products"><span>🛍️</span><b data-i="navProducts"></b></button>
+    <button type="button" data-nav="store"><span>🌐</span><b data-i="store"></b></button>
+    <button type="button" data-nav="settings"><span>⚙️</span><b data-i="navSettings"></b></button>
+  </nav>
+  <div class="pages">
+    <section class="page" id="sec-home">
+      <section class="card" id="setup">
+        <h2 data-i="start">Get started in 3 steps</h2>
+        <div class="steps">
+          <div class="step" id="s1"><b data-i="s1"></b><span class="muted" data-i="s1t"></span><button type="button" class="btn" data-go="products" data-i="s1b"></button></div>
+          <div class="step" id="s2"><b data-i="s2"></b><span class="muted" data-i="s2t"></span><a class="btn" id="themeBtn" href="#" target="_top" data-i="s2b"></a></div>
+          <div class="step" id="s3"><b data-i="s3"></b><span class="muted" data-i="s3t"></span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2 data-i="whatTitle"></h2>
+        <div class="feats">
+          <div><b data-i="f1"></b><span class="muted" data-i="f1t"></span></div>
+          <div><b data-i="f2"></b><span class="muted" data-i="f2t"></span></div>
+          <div><b data-i="f3"></b><span class="muted" data-i="f3t"></span></div>
+          <div><b data-i="f4"></b><span class="muted" data-i="f4t"></span></div>
+        </div>
+      </section>
     </section>
-    <section class="card" id="editor">
-      <div class="empty" data-i="pick"></div>
+    <section class="page" id="sec-products" hidden>
+      <div class="grid">
+        <section class="card">
+          <h2 data-i="products"></h2>
+          <label><span data-i="search"></span><input id="q" type="search" data-ip="searchPh"></label>
+          <div class="plist" id="plist"><p class="muted" data-i="loading"></p></div>
+        </section>
+        <section class="card" id="editor">
+          <div class="empty" data-i="pick"></div>
+        </section>
+      </div>
+    </section>
+    <section class="page" id="sec-store" hidden>
+      <section class="card" id="editorStore"><p class="muted" data-i="loading"></p></section>
+    </section>
+    <section class="page" id="sec-settings" hidden>
+      <section class="card"><h2 data-i="setPlan"></h2><p class="muted" id="planInfo"></p><div><a class="btn primary" id="plansBtn2" href="#" target="_top" data-i="seePlans"></a></div></section>
+      <section class="card"><h2 data-i="setPrice"></h2><p class="muted" id="ctInfo"></p><div><button type="button" class="btn" id="ctRetry" data-i="ctRetry" hidden></button></div></section>
+      <section class="card"><h2 data-i="setTheme"></h2><p class="muted" data-i="setThemeT"></p><div><a class="btn" id="themeBtn2" href="#" target="_top" data-i="s2b"></a></div></section>
+      <section class="card"><h2 data-i="setHelp"></h2><p class="muted" data-i="setHelpT"></p></section>
     </section>
   </div>
   </div>
   <p class="made">SendArt · <a href="https://sendart.divine-dust-049c.workers.dev/support" target="_blank" data-i="support">Support</a> · <a href="https://sendart.divine-dust-049c.workers.dev/privacy" target="_blank" data-i="privacy">Privacy</a></p>
 </div>
-<script src="./app.js?v=7"></script>
+<script src="./app.js?v=8"></script>
 </body>
 </html>
