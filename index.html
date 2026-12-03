@@ -14,7 +14,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,sans-serif}
 .wrap{max-width:1280px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:20px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{margin:0;font:700 26px "Space Grotesk",sans-serif;letter-spacing:-.02em}header h1 span{color:var(--v)}
-.plan{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}.pill{padding:4px 10px;border-radius:999px;background:#EFEDFF;color:var(--vd);font-weight:600}
+.lang{margin-left:auto}.lang button{min-height:32px;padding:0 10px;font-size:13px}.plan{display:flex;align-items:center;gap:10px;font-size:14px}.pill{padding:4px 10px;border-radius:999px;background:#EFEDFF;color:var(--vd);font-weight:600}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .card h2{margin:0;font:700 18px "Space Grotesk",sans-serif}.muted{color:var(--mu);font-size:14px;margin:0}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.step{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
@@ -120,6 +120,7 @@ header{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;background:#f
     <button type="button" data-nav="sets"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b data-i="navSets"></b></button>
     <button type="button" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><b data-i="navSettings"></b></button>
   </nav>
+    <div class="seg lang" role="group" data-ia="langL"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>
     <div class="plan"><span data-i="plan">Plan:</span><span class="pill" id="plan">…</span><a class="btn" id="plansBtn" href="#" target="_top" data-i="seePlans">See plans</a></div>
   </header>
 
@@ -166,6 +167,6 @@ header{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;background:#f
   </div>
   <p class="made">SendArt · <a href="https://sendart.divine-dust-049c.workers.dev/support" target="_blank" data-i="support">Support</a> · <a href="https://sendart.divine-dust-049c.workers.dev/privacy" target="_blank" data-i="privacy">Privacy</a></p>
 </div>
-<script src="./app.js?v=10"></script>
+<script src="./app.js?v=11"></script>
 </body>
 </html>

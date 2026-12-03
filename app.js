@@ -3,13 +3,15 @@
   "use strict";
   var BACKEND = "https://sendart.divine-dust-049c.workers.dev";
   var CLIENT_ID = document.querySelector('meta[name="shopify-api-key"]').content;
+  // Language: the merchant's choice (ES | EN switch, remembered), otherwise the Shopify admin language
   var loc = ((window.shopify && shopify.config && shopify.config.locale) || navigator.language || "en").slice(0, 2).toLowerCase();
-  var L = loc === "es" ? "es" : "en", OTHER = L === "es" ? "en" : "es", DEF_OTHER = OTHER;
+  var saved = null; try { saved = localStorage.getItem("sendart-lang"); } catch (e) {}
+  var L = saved === "es" || saved === "en" ? saved : loc === "es" ? "es" : "en", OTHER = L === "es" ? "en" : "es", DEF_OTHER = OTHER;
 
   var I = {
     en: {
       gText: "Text and data", gChoice: "Choices", gFile: "Files", gLayout: "Layout", tplLoad: "Load a template…", stOn: "Shoppers see this set on its products.", stOff: "Saved but hidden from shoppers.",
-      navSets: "Option sets", setsT: "Create a set of options once and apply it to all products, specific products, collections or tags. When a product matches several active sets, they stack in this order.",
+      navSets: "Option sets", langL: "Language", setsT: "Create a set of options once and apply it to all products, specific products, collections or tags. When a product matches several active sets, they stack in this order.",
       create: "Create option set", colName: "Option set", colApply: "Applies to", colFields: "Options", colStatus: "Status", active: "Active", draft: "Draft",
       edit: "Edit", dup: "Duplicate", del: "Delete", delQ: "Delete", copySuffix: " (copy)", setsEmpty: "You don’t have option sets yet. Start from a template or a blank set.",
       blank: "Blank set", blankT: "Start from scratch", fromTpl: "Start with a template or a blank set", tplN: "{n} options ready to edit", back: "Option sets", cancel: "Cancel",
@@ -66,7 +68,7 @@
     },
     es: {
       gText: "Texto y datos", gChoice: "Opciones para escoger", gFile: "Archivos", gLayout: "Organización", tplLoad: "Cargar una plantilla…", stOn: "Los clientes ven este conjunto en sus productos.", stOff: "Guardado, pero oculto para los clientes.",
-      navSets: "Conjuntos de opciones", setsT: "Crea un conjunto de opciones una vez y aplícalo a todos los productos, a productos específicos, a colecciones o a etiquetas. Si un producto coincide con varios conjuntos activos, se suman en este orden.",
+      navSets: "Conjuntos de opciones", langL: "Idioma", setsT: "Crea un conjunto de opciones una vez y aplícalo a todos los productos, a productos específicos, a colecciones o a etiquetas. Si un producto coincide con varios conjuntos activos, se suman en este orden.",
       create: "Crear conjunto", colName: "Conjunto", colApply: "Se aplica a", colFields: "Opciones", colStatus: "Estado", active: "Activo", draft: "Borrador",
       edit: "Editar", dup: "Duplicar", del: "Eliminar", delQ: "Eliminar", copySuffix: " (copia)", setsEmpty: "Aún no tienes conjuntos de opciones. Empieza con una plantilla o con un conjunto en blanco.",
       blank: "Conjunto en blanco", blankT: "Empieza desde cero", fromTpl: "Empieza con una plantilla o en blanco", tplN: "{n} opciones listas para editar", back: "Conjuntos", cancel: "Cancelar",
@@ -198,6 +200,11 @@
   document.documentElement.lang = L;
   document.querySelectorAll("[data-i]").forEach(function (n) { n.textContent = t[n.dataset.i]; });
   document.querySelectorAll("[data-ip]").forEach(function (n) { n.placeholder = t[n.dataset.ip]; });
+  document.querySelectorAll("[data-ia]").forEach(function (n) { n.setAttribute("aria-label", t[n.dataset.ia]); });
+  document.querySelectorAll("[data-lang]").forEach(function (b) {
+    var on = b.dataset.lang === L; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+    b.onclick = function () { if (on) return; try { localStorage.setItem("sendart-lang", b.dataset.lang); } catch (e) {} location.reload(); };
+  });
 
   async function start() {
     try { await fetch(BACKEND + "/api/session", { headers: { Authorization: "Bearer " + (await shopify.idToken()) } }); } catch (e) { /* panel keeps working */ }
@@ -265,6 +272,8 @@
   var MD = "mutation($m:[MetafieldIdentifierInput!]!){ metafieldsDelete(metafields:$m){ userErrors{ message } } }";
   function sid() { return "s" + Math.random().toString(36).slice(2, 8); }
   function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  // Names SendArt gave automatically follow the panel language
+  function setName(s) { var n = s.name || ""; if (n === I.en.storeSet || n === I.es.storeSet) return t.storeSet; return n || t.newSet; }
   function fieldCount(cfg) { return ((cfg && cfg.fields) || []).filter(function (f) { return !STAT[f.type]; }).length + (cfg && cfg.free ? 1 : 0); }
   function applySummary(a) {
     if (!a || !a.mode) return t.sumNone;
@@ -392,7 +401,7 @@
       h += '<div class="tblwrap"><table class="tbl"><thead><tr><th class="pri">#</th><th>' + esc(t.colName) + '</th><th class="hide-m">' + esc(t.colApply) + '</th><th class="hide-m">' + esc(t.colFields) + "</th><th>" + esc(t.colStatus) + "</th><th></th></tr></thead><tbody>";
       SETS.sets.forEach(function (s, i) {
         var on = s.status !== "draft";
-        h += '<tr class="row" data-i="' + i + '"><td class="pri">' + (i + 1) + '</td><td><div class="nmc"><button type="button" data-a="edit">' + esc(s.name || t.newSet) + "</button>" +
+        h += '<tr class="row" data-i="' + i + '"><td class="pri">' + (i + 1) + '</td><td><div class="nmc"><button type="button" data-a="edit">' + esc(setName(s)) + "</button>" +
           '<span class="muted" style="font-size:12px">' + esc(applySummary(s.apply)) + "</span></div></td>" +
           '<td class="hide-m">' + esc(applySummary(s.apply)) + '</td><td class="hide-m">' + fieldCount(s.cfg) + "</td>" +
           '<td><button type="button" class="st ' + (on ? "on" : "off") + '" data-a="status">' + esc(on ? t.active : t.draft) + "</button></td>" +
@@ -455,7 +464,7 @@
 
   // ---------- Set editor ----------
   function openSet(s) {
-    S.set = s; S.draft = clone(s); S.openId = null;
+    S.set = s; S.draft = clone(s); S.openId = null; if (s.name) S.draft.name = setName(s);
     var cfg = S.draft.cfg || {};
     S.draft.apply = Object.assign({ mode: "all", products: [], collections: [], tags: [], exclude: [] }, S.draft.apply || {});
     S.fields = ids(clone(cfg.fields || [])); S.title = cfg.title || t.titleDef;
