@@ -8,22 +8,37 @@
 
   var I = {
     en: {
+      gText: "Text and data", gChoice: "Choices", gFile: "Files", gLayout: "Layout", tplLoad: "Load a template…", stOn: "Shoppers see this set on its products.", stOff: "Saved but hidden from shoppers.",
+      navSets: "Option sets", setsT: "Create a set of options once and apply it to all products, specific products, collections or tags. When a product matches several active sets, they stack in this order.",
+      create: "Create option set", colName: "Option set", colApply: "Applies to", colFields: "Options", colStatus: "Status", active: "Active", draft: "Draft",
+      edit: "Edit", dup: "Duplicate", del: "Delete", delQ: "Delete", copySuffix: " (copy)", setsEmpty: "You don’t have option sets yet. Start from a template or a blank set.",
+      blank: "Blank set", blankT: "Start from scratch", fromTpl: "Start with a template or a blank set", tplN: "{n} options ready to edit", back: "Option sets", cancel: "Cancel",
+      setNamePh: "Option set name", setNameT: "Only you see this name.", newSet: "New option set", tabApply: "Apply to", statusL: "Status",
+      apAll: "All products", apAllT: "Every product in your store, including new ones.", apProducts: "Specific products", apProductsT: "Choose products one by one.",
+      apCollections: "Collections", apCollectionsT: "Products in these collections, including ones you add later.", apTags: "Product tags", apTagsT: "Products with any of these tags.",
+      pickProducts: "Choose products", pickColl: "Choose collections", tagsL: "Tags (comma separated)", tagsPh: "custom, personalized",
+      exclude: "Exclude products", excludeT: "These products won’t show this set.", pickEx: "Choose products to exclude", nothing: "Nothing selected yet.",
+      sumAll: "All products", sumP: "{n} products", sumP1: "1 product", sumC: "{n} collections", sumC1: "1 collection", sumT: "Tags: {x}", sumEx: " · {n} excluded", sumEx1: " · 1 excluded", sumNone: "Not assigned",
+      needApply: "Choose where this set applies.", applying: "Applying to your products…", appliedAll: "Saved · shown on every product", appliedN: "Saved · applied to {n} products",
+      setLimit: "The Free plan includes 1 active option set. Upgrade for unlimited sets.", setSync: "Sync", syncNow: "Sync now", synced: "Synced · {n} products updated", never: "never",
+      syncInfo: "Sets by collection or tag update every time you open SendArt, so new products get their options. Last sync: {d}.", mvUp: "Move up", mvDown: "Move down",
+      bPrice: "Extra $", bCond: "Condition", on: "On", storeSet: "Whole store", groupName: "{t} and {n} more", saveSet: "Save",
       plan: "Plan:", seePlans: "See plans", none: "No plan", free: "Free", test: "Test mode (development store)", cShow: "Show this field", cAlways: "Always", cIf: "Only when…", cNot: "Hide when…", cField: "Field", cAny: "has an answer", cChecked: "is checked", cPick: "Answer is any of:", cNone: "Add a field above this one to use conditions.", cHint: "Conditions use the fields above this one.", nMin: "Minimum", nMax: "Maximum", nStep: "Step",
-      choose: "Choose your plan to start", chooseT: "SendArt needs a plan before you can set up products. The Free plan costs nothing.", chooseBtn: "Choose a plan",
-      start: "Get started in 3 steps", s1: "1. Set up a product", s1t: "Pick a product: free customization is on by default. Add extra fields only if you need them.",
+      choose: "Choose your plan to start", chooseT: "SendArt needs a plan before you can create option sets. The Free plan costs nothing.", chooseBtn: "Choose a plan",
+      start: "Get started in 3 steps", s1: "1. Create an option set", s1t: "Start from a template or blank, add your options and choose the products it applies to.",
       s2: "2. Turn on the block in your theme", s2t: "Add the “SendArt” block to your product page.", s2b: "Open theme editor",
       s3: "3. Place a test order", s3t: "Add a customization with a file and open the order: you’ll see every answer and file in the “SendArt” block.",
       products: "Products", search: "Search", searchPh: "Product name", loading: "Loading…", pick: "Pick a product to set up its customization.",
       noProducts: "No products match that name.", fields1: "field", fieldsN: "fields", noFields: "No fields",
       title: "Title above the fields", titleOther: "Title in Spanish (for shoppers browsing in Spanish)", titleDef: "Customize your order", titlePh: "Personaliza tu pedido",
-      tpls: "Quick templates:", add: "+ Add field", save: "Save", empty: "No extra fields. Turn on free customization above, use a template or add a field.",
+      tpls: "Quick templates:", add: "Add field", save: "Save", empty: "No extra fields. Turn on free customization above, use a template or add a field.",
       freeNote: "Free plan: up to {f} fields per product and files up to {m} MB. ", upgrade: "Upgrade your plan", upgradeT: " for unlimited fields and 100 MB files.",
       fname: "Field name", fnamePh: "e.g. Your design", type: "Type", req: "Required", help: "Help for the shopper (optional)",
       opts: "Options (comma separated)", maxc: "Max. characters", ftypes: "Allowed file types", maxmb: "Max. MB",
       pw: "Print width (in)", ph: "Print height (in)", dpi: "Minimum DPI", dpiT: "With the print size, SendArt warns shoppers if their image will look blurry.",
       other: "Spanish version · Español", oName: "Nombre del campo", oHelp: "Ayuda", oOpts: "Opciones (separadas por coma)", oPh: "Tu diseño",
       otherT: "Leave it empty and Spanish shoppers will see the English text.", up: "Move field up", down: "Move field down", remove: "Remove",
-      limit: "Your plan allows {f} fields per product.", needOpts: "Add options to the dropdowns.", saved: "Saved", saveErr: "Couldn’t save: ", loadErr: "Couldn’t load: ",
+      limit: "Your plan allows {f} fields per option set.", needOpts: "Add options to the dropdowns.", saved: "Saved", saveErr: "Couldn’t save: ", loadErr: "Couldn’t load: ",
       support: "Support", privacy: "Privacy", yes: "Yes",
       frTitle: "Free customization", frOn: "Let shoppers add any customization", frT: "Shoppers add as many customizations as they need: where it goes, their text, any files (logos, photos, designs, references in any format) and notes. Nothing to set up and no mockups: you get everything in the order.",
       frPlaces: "Places they can choose (comma separated, optional)", frPlacesPh: "Front, Back, Sleeve", frPlacesT: "Leave it empty to skip the “Where does it go?” question.",
@@ -32,17 +47,17 @@
       frTypes: "Accepted files", frAll: "Any format", frOther: "Places and message in the other language", frNeed: "Turn on text or files for the free customization.",
       exTitle: "Extra fields (optional)", exT: "Ask for anything else with your own fields: sizes, dates, dropdowns… They can appear or hide depending on another answer.",
       qTitle: "Print-quality warning (optional)", freeMode: "Free customization", noSetup: "Not set up",
-      freeNote2: "Free plan: up to 3 customizations per order line, {f} extra fields and files up to {m} MB. ",
-      navHome: "Home", navProducts: "Products", navSettings: "Settings", s1b: "Go to products", whatTitle: "What you can do",
+      freeNote2: "Free plan: 1 active option set, up to 3 customizations per order line, {f} extra fields and files up to {m} MB. ",
+      navHome: "Home", navProducts: "Products", navSettings: "Settings", s1b: "Create option set", whatTitle: "What you can do",
       f1: "Any option type", f1t: "Buttons, color and image swatches, dropdowns, multiple choice, text, dates and file uploads.",
       f2: "Charge for extras", f2t: "Add a price to any option or per letter. It’s added in the cart and checkout on every Shopify plan.",
       f3: "Steps and sections", f3t: "Group options in numbered steps that open one by one, so long forms feel short.",
-      f4: "One form for many products", f4t: "Use “Whole store” or copy a product’s form to others in one click.",
+      f4: "Apply it anywhere", f4t: "One set for all products, specific products, collections or tags. Several sets can stack on the same product.",
       setPlan: "Your plan", setPrice: "Price extras", setTheme: "Theme block", setThemeT: "SendArt shows on the product page through the “SendArt” app block. Add it once in the theme editor.",
       setHelp: "Help", setHelpT: "Write to info@neroillusion.com — we reply in English or Spanish.", ctRetry: "Try again",
       ctOk: "Active: extras are added to the price in the cart and checkout.", tabFields: "Options", tabFree: "Free customization", tabGeneral: "General",
       unnamed: "Untitled", secHint: "Fields below this section are grouped in a step that opens and closes.", optsN: "options", saveHint: "Changes are saved when you press Save.",
-      oLabel: "Option", oPrice: "Extra $", oColor: "Color", oImage: "Image URL", oUpload: "Upload", oUploading: "Uploading…", oAdd: "+ Add option", oOther: "In English",
+      oLabel: "Option", oPrice: "Extra $", oColor: "Color", oImage: "Image URL", oUpload: "Upload", oUploading: "Uploading…", oAdd: "Add option", oOther: "In English",
       fPrice: "Extra if answered ($)", fPriceChar: "Extra per letter ($)", minSel: "Min. choices", maxSel: "Max. choices", maxFiles: "Max. files", frPrice: "Extra per customization ($)",
       store: "Whole store", storeT: "Form for every product without its own setup", storeH: "Whole store · products without their own setup",
       hide: "Hide SendArt on this product", copy: "Copy to other products", copied: "Copied to {n} products", ctOn: "Price extras are charged at checkout", ctOff: "Couldn’t turn on price extras: ",
@@ -50,22 +65,37 @@
       types: { text: "Text", textarea: "Long text", number: "Number", email: "Email", phone: "Phone", date: "Date", color: "Color picker", select: "Dropdown", radio: "Single choice (list)", buttons: "Buttons", swatch: "Color swatches", imgswatch: "Image swatches", multi: "Multiple choice", checkbox: "Checkbox", file: "File upload", heading: "Heading", paragraph: "Paragraph", section: "Section (step)" }
     },
     es: {
+      gText: "Texto y datos", gChoice: "Opciones para escoger", gFile: "Archivos", gLayout: "Organización", tplLoad: "Cargar una plantilla…", stOn: "Los clientes ven este conjunto en sus productos.", stOff: "Guardado, pero oculto para los clientes.",
+      navSets: "Conjuntos de opciones", setsT: "Crea un conjunto de opciones una vez y aplícalo a todos los productos, a productos específicos, a colecciones o a etiquetas. Si un producto coincide con varios conjuntos activos, se suman en este orden.",
+      create: "Crear conjunto", colName: "Conjunto", colApply: "Se aplica a", colFields: "Opciones", colStatus: "Estado", active: "Activo", draft: "Borrador",
+      edit: "Editar", dup: "Duplicar", del: "Eliminar", delQ: "Eliminar", copySuffix: " (copia)", setsEmpty: "Aún no tienes conjuntos de opciones. Empieza con una plantilla o con un conjunto en blanco.",
+      blank: "Conjunto en blanco", blankT: "Empieza desde cero", fromTpl: "Empieza con una plantilla o en blanco", tplN: "{n} opciones listas para editar", back: "Conjuntos", cancel: "Cancelar",
+      setNamePh: "Nombre del conjunto", setNameT: "Solo tú ves este nombre.", newSet: "Nuevo conjunto", tabApply: "Aplicar a", statusL: "Estado",
+      apAll: "Todos los productos", apAllT: "Todos los productos de tu tienda, también los nuevos.", apProducts: "Productos específicos", apProductsT: "Escoge los productos uno por uno.",
+      apCollections: "Colecciones", apCollectionsT: "Los productos de estas colecciones, también los que añadas después.", apTags: "Etiquetas de producto", apTagsT: "Los productos con cualquiera de estas etiquetas.",
+      pickProducts: "Escoger productos", pickColl: "Escoger colecciones", tagsL: "Etiquetas (separadas por coma)", tagsPh: "personalizado, custom",
+      exclude: "Excluir productos", excludeT: "Estos productos no mostrarán este conjunto.", pickEx: "Escoger productos a excluir", nothing: "Aún no hay nada seleccionado.",
+      sumAll: "Todos los productos", sumP: "{n} productos", sumP1: "1 producto", sumC: "{n} colecciones", sumC1: "1 colección", sumT: "Etiquetas: {x}", sumEx: " · {n} excluidos", sumEx1: " · 1 excluido", sumNone: "Sin asignar",
+      needApply: "Escoge dónde se aplica este conjunto.", applying: "Aplicando a tus productos…", appliedAll: "Guardado · aparece en todos los productos", appliedN: "Guardado · aplicado a {n} productos",
+      setLimit: "El plan Gratis incluye 1 conjunto activo. Mejora tu plan para conjuntos ilimitados.", setSync: "Sincronización", syncNow: "Sincronizar ahora", synced: "Sincronizado · {n} productos actualizados", never: "nunca",
+      syncInfo: "Los conjuntos por colección o etiqueta se actualizan cada vez que abres SendArt, así los productos nuevos reciben sus opciones. Última sincronización: {d}.", mvUp: "Subir", mvDown: "Bajar",
+      bPrice: "Recargo", bCond: "Condición", on: "Activa", storeSet: "Toda la tienda", groupName: "{t} y {n} más", saveSet: "Guardar",
       plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis", test: "Modo de prueba (tienda de desarrollo)", cShow: "Mostrar este campo", cAlways: "Siempre", cIf: "Solo si…", cNot: "Ocultar si…", cField: "Campo", cAny: "tiene respuesta", cChecked: "está marcado", cPick: "La respuesta es alguna de:", cNone: "Añade un campo arriba de este para usar condiciones.", cHint: "Las condiciones usan los campos que están arriba.", nMin: "Mínimo", nMax: "Máximo", nStep: "Intervalo",
-      choose: "Escoge tu plan para empezar", chooseT: "SendArt necesita un plan antes de configurar productos. El plan Gratis no cuesta nada.", chooseBtn: "Escoger plan",
-      start: "Empieza en 3 pasos", s1: "1. Configura un producto", s1t: "Elige un producto: la personalización libre ya viene activada. Añade campos adicionales solo si los necesitas.",
+      choose: "Escoge tu plan para empezar", chooseT: "SendArt necesita un plan antes de crear conjuntos de opciones. El plan Gratis no cuesta nada.", chooseBtn: "Escoger plan",
+      start: "Empieza en 3 pasos", s1: "1. Crea un conjunto de opciones", s1t: "Empieza con una plantilla o en blanco, añade tus opciones y escoge a qué productos se aplica.",
       s2: "2. Activa el bloque en tu tema", s2t: "Añade el bloque «SendArt» en la página de producto.", s2b: "Abrir editor de tema",
       s3: "3. Haz un pedido de prueba", s3t: "Añade una personalización con un archivo y abre la orden: verás cada respuesta y archivo en el bloque «SendArt».",
       products: "Productos", search: "Buscar", searchPh: "Nombre del producto", loading: "Cargando…", pick: "Elige un producto para configurar su personalización.",
       noProducts: "No hay productos con ese nombre.", fields1: "campo", fieldsN: "campos", noFields: "Sin campos",
       title: "Título encima de los campos", titleOther: "Título en inglés (para clientes que compran en inglés)", titleDef: "Personaliza tu pedido", titlePh: "Customize your order",
-      tpls: "Plantillas rápidas:", add: "+ Añadir campo", save: "Guardar", empty: "Sin campos adicionales. Activa la personalización libre arriba, usa una plantilla o añade un campo.",
+      tpls: "Plantillas rápidas:", add: "Añadir campo", save: "Guardar", empty: "Sin campos adicionales. Activa la personalización libre arriba, usa una plantilla o añade un campo.",
       freeNote: "Plan Gratis: hasta {f} campos por producto y archivos de hasta {m} MB. ", upgrade: "Mejora tu plan", upgradeT: " para campos ilimitados y archivos de 100 MB.",
       fname: "Nombre del campo", fnamePh: "Ej.: Tu diseño", type: "Tipo", req: "Obligatorio", help: "Ayuda para el cliente (opcional)",
       opts: "Opciones (separadas por coma)", maxc: "Máx. caracteres", ftypes: "Tipos permitidos", maxmb: "Máx. MB",
       pw: "Ancho de impresión (pulg.)", ph: "Alto de impresión (pulg.)", dpi: "DPI mínimo", dpiT: "Con el tamaño de impresión, SendArt avisa al cliente si su imagen se verá borrosa.",
       other: "Versión en inglés · English", oName: "Field name", oHelp: "Help text", oOpts: "Options (comma separated)", oPh: "Your design",
       otherT: "Si lo dejas vacío, el cliente en inglés verá el texto en español.", up: "Subir campo", down: "Bajar campo", remove: "Quitar",
-      limit: "Tu plan permite {f} campos por producto.", needOpts: "Añade opciones a los desplegables.", saved: "Guardado", saveErr: "No se pudo guardar: ", loadErr: "No se pudo cargar: ",
+      limit: "Tu plan permite {f} campos por conjunto.", needOpts: "Añade opciones a los desplegables.", saved: "Guardado", saveErr: "No se pudo guardar: ", loadErr: "No se pudo cargar: ",
       support: "Soporte", privacy: "Privacidad", yes: "Sí",
       frTitle: "Personalización libre", frOn: "Deja que el cliente añada cualquier personalización", frT: "El cliente añade todas las personalizaciones que necesite: dónde va, su texto, cualquier archivo (logos, fotos, diseños o referencias en cualquier formato) y notas. Sin configurar nada y sin mockups: todo te llega en la orden.",
       frPlaces: "Ubicaciones para escoger (separadas por coma, opcional)", frPlacesPh: "Frente, Espalda, Manga", frPlacesT: "Déjalo vacío para no preguntar «¿Dónde va?».",
@@ -74,17 +104,17 @@
       frTypes: "Archivos aceptados", frAll: "Cualquier formato", frOther: "Ubicaciones y mensaje en el otro idioma", frNeed: "Activa texto o archivos en la personalización libre.",
       exTitle: "Campos adicionales (opcional)", exT: "Pide cualquier otra cosa con tus propios campos: tallas, fechas, desplegables… Pueden aparecer u ocultarse según otra respuesta.",
       qTitle: "Aviso de calidad de impresión (opcional)", freeMode: "Personalización libre", noSetup: "Sin configurar",
-      freeNote2: "Plan Gratis: hasta 3 personalizaciones por artículo, {f} campos adicionales y archivos de hasta {m} MB. ",
-      navHome: "Inicio", navProducts: "Productos", navSettings: "Ajustes", s1b: "Ir a productos", whatTitle: "Lo que puedes hacer",
+      freeNote2: "Plan Gratis: 1 conjunto activo, hasta 3 personalizaciones por artículo, {f} campos adicionales y archivos de hasta {m} MB. ",
+      navHome: "Inicio", navProducts: "Productos", navSettings: "Ajustes", s1b: "Crear conjunto", whatTitle: "Lo que puedes hacer",
       f1: "Cualquier tipo de opción", f1t: "Botones, muestras de color e imagen, desplegables, selección múltiple, texto, fechas y subida de archivos.",
       f2: "Cobrar extras", f2t: "Ponle precio a cualquier opción o por letra. Se suma en el carrito y el pago en cualquier plan de Shopify.",
       f3: "Pasos y secciones", f3t: "Agrupa las opciones en pasos numerados que se abren uno a uno: los formularios largos se sienten cortos.",
-      f4: "Un formulario para muchos productos", f4t: "Usa «Toda la tienda» o copia el formulario de un producto a otros con un clic.",
+      f4: "Aplícalo donde quieras", f4t: "Un conjunto para todos los productos, productos específicos, colecciones o etiquetas. Varios conjuntos se pueden sumar en el mismo producto.",
       setPlan: "Tu plan", setPrice: "Recargos de precio", setTheme: "Bloque del tema", setThemeT: "SendArt aparece en la página del producto con el bloque de app «SendArt». Añádelo una vez en el editor del tema.",
       setHelp: "Ayuda", setHelpT: "Escríbenos a info@neroillusion.com — respondemos en español o inglés.", ctRetry: "Intentar otra vez",
       ctOk: "Activo: los recargos se suman al precio en el carrito y el pago.", tabFields: "Opciones", tabFree: "Personalización libre", tabGeneral: "General",
       unnamed: "Sin nombre", secHint: "Los campos debajo de esta sección se agrupan en un paso que se abre y se cierra.", optsN: "opciones", saveHint: "Los cambios se guardan al tocar Guardar.",
-      oLabel: "Opción", oPrice: "Recargo $", oColor: "Color", oImage: "URL de la imagen", oUpload: "Subir", oUploading: "Subiendo…", oAdd: "+ Añadir opción", oOther: "En inglés",
+      oLabel: "Opción", oPrice: "Recargo $", oColor: "Color", oImage: "URL de la imagen", oUpload: "Subir", oUploading: "Subiendo…", oAdd: "Añadir opción", oOther: "En inglés",
       fPrice: "Recargo si lo llenan ($)", fPriceChar: "Recargo por letra ($)", minSel: "Mín. opciones", maxSel: "Máx. opciones", maxFiles: "Máx. archivos", frPrice: "Recargo por personalización ($)",
       store: "Toda la tienda", storeT: "Formulario para los productos sin configuración propia", storeH: "Toda la tienda · productos sin configuración propia",
       hide: "Ocultar SendArt en este producto", copy: "Copiar a otros productos", copied: "Copiado a {n} productos", ctOn: "Los recargos se cobran en el carrito y el pago", ctOff: "No se pudo activar el cobro de recargos: ",
@@ -109,7 +139,7 @@
   function fmt(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
 
   var PRE_LAUNCH = true;
-  var LIMITS = { none: { fields: 0, mb: 25 }, free: { fields: 3, mb: 25 }, pro: { fields: 99, mb: 100 }, business: { fields: 99, mb: 100 } };
+  var LIMITS = { none: { fields: 0, mb: 25, sets: 0 }, free: { fields: 3, mb: 25, sets: 1 }, pro: { fields: 99, mb: 100, sets: 999 }, business: { fields: 99, mb: 100, sets: 999 } };
   var PLAN_LABEL = { none: t.none, free: t.free, pro: "Pro", business: "Business" };
   var TYPES = ["text", "textarea", "number", "email", "phone", "date", "color", "select", "radio", "buttons", "swatch", "imgswatch", "multi", "checkbox", "file", "section", "heading", "paragraph"];
   var CHO = { select: 1, radio: 1, buttons: 1, swatch: 1, imgswatch: 1, multi: 1 }, STAT = { heading: 1, paragraph: 1, section: 1 };
@@ -152,7 +182,7 @@
       tf({ id: "en3", type: "multi", prices: [5, 8], maxSel: 2 }, { label: "Extras", options: ["Gift box", "Rush order"] }, { label: "Extras", options: ["Caja de regalo", "Pedido urgente"] })] }
   };
 
-  var S = { plan: "none", shop: "", installId: null, products: [], current: null, fields: [], title: "", titleOther: "" };
+  var S = { plan: "none", shop: "", installId: null, set: null, draft: null, fields: [], title: "", titleOther: "" };
   var $ = function (id) { return document.getElementById(id); };
 
   async function gql(query, variables) {
@@ -188,13 +218,15 @@
     await Promise.all([syncPlan(), ensureDefinition(), ensureCartTransform()]);
     if (S.plan === "none") {
       $("nopl").hidden = false; $("nopl-btn").href = plansUrl;
-      $("main").hidden = true;
+      $("main").hidden = true; $("topnav").hidden = true;
       try { if (!sessionStorage.getItem("sa-plans")) { sessionStorage.setItem("sa-plans", "1"); window.open(plansUrl, "_top"); } } catch (e) {}
       return;
     }
-    await loadProducts("");
-    // Merchants who already set something up land on Products; new ones on Home (the 3 steps)
-    go(S.products.some(function (p) { return p.metafield; }) || S.storeCfg ? "products" : "home");
+    await loadSets();
+    renderList();
+    // Merchants who already have sets land on Option sets; new ones on Home (the 3 steps)
+    go(SETS.sets.length ? "sets" : "home");
+    autoSync();
   }
 
   async function syncPlan() {
@@ -217,88 +249,316 @@
     } catch (e) { /* already exists */ }
   }
 
-  async function loadProducts(q) {
-    if (!S.storeItem) {
-      var sd = await gql('{ shop { id metafield(namespace:"sendart", key:"default"){ value } } }');
-      S.shopId = sd.shop.id; try { S.storeCfg = sd.shop.metafield ? JSON.parse(sd.shop.metafield.value) : null; } catch (e) {}
-      S.storeItem = { id: S.shopId, title: t.storeH, store: true, metafield: sd.shop.metafield };
-    }
-    var d = await gql("query($q:String){ products(first:30, query:$q, sortKey:TITLE){ nodes{ id title status featuredMedia{ preview{ image{ url(transform:{maxWidth:80}) } } } metafield(namespace:\"sendart\", key:\"fields\"){ value } } } }", { q: q || null });
-    S.products = d.products.nodes;
-    $("s1").classList.toggle("done", S.products.some(function (p) { return p.metafield; }));
-    $("plist").innerHTML = S.products.length ? "" : '<p class="muted">' + esc(t.noProducts) + "</p>";
-    S.products.forEach(function (p) {
-      var b = document.createElement("button"); b.className = "prod" + (S.current && S.current.id === p.id ? " sel" : ""); b.type = "button";
-      var img = p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? '<img alt="" src="' + esc(p.featuredMedia.preview.image.url) + '">' : '<span class="ph"></span>';
-      var n = 0, fr = false, off = false; try { var pc = p.metafield ? JSON.parse(p.metafield.value) : {}; n = (pc.fields || []).length; fr = !!pc.free; off = !!pc.off; } catch (e) {}
-      var lab = off ? t.hide : [fr ? t.freeMode : "", n ? n + " " + (n === 1 ? t.fields1 : t.fieldsN) : ""].filter(Boolean).join(" + ") || (S.storeCfg ? t.store : t.noSetup);
-      b.innerHTML = img + "<span>" + esc(p.title) + "<small>" + esc(lab) + "</small></span>";
-      b.onclick = function () { open(p); }; b.__p = p;
-      $("plist").appendChild(b);
-    });
+  // Line icons (no emoji)
+  var IC = {
+    plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 18l-6-6 6-6"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M18 13l-6 6-6-6"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>', copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    check: '<path d="M5 12l5 5L20 7"/>', file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'
+  };
+  function ic(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>"; }
 
+  // ---------- Option sets (like Globo): stored in shop metafield sendart.sets, compiled to product metafields ----------
+  // SETS = { v:1, sets:[{ id, name, status:"active"|"draft", apply:{ mode:"all"|"products"|"collections"|"tags", products:[{id,title}], collections:[{id,title}], tags:[], exclude:[{id,title}] }, cfg:{v3 form} }], owned:[productIds], synced }
+  var SETS = null;
+  var MF = "mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ message } } }";
+  var MD = "mutation($m:[MetafieldIdentifierInput!]!){ metafieldsDelete(metafields:$m){ userErrors{ message } } }";
+  function sid() { return "s" + Math.random().toString(36).slice(2, 8); }
+  function clone(x) { return JSON.parse(JSON.stringify(x)); }
+  function fieldCount(cfg) { return ((cfg && cfg.fields) || []).filter(function (f) { return !STAT[f.type]; }).length + (cfg && cfg.free ? 1 : 0); }
+  function applySummary(a) {
+    if (!a || !a.mode) return t.sumNone;
+    var ex = (a.exclude || []).length && a.mode !== "products" ? (a.exclude.length === 1 ? t.sumEx1 : fmt(t.sumEx, { n: a.exclude.length })) : "";
+    if (a.mode === "all") return t.sumAll + ex;
+    if (a.mode === "products") { var n = (a.products || []).length; return !n ? t.sumNone : n === 1 ? a.products[0].title : fmt(t.sumP, { n: n }); }
+    if (a.mode === "collections") { var c = (a.collections || []).length; return !c ? t.sumNone : (c === 1 ? a.collections[0].title : fmt(t.sumC, { n: c })) + ex; }
+    if (a.mode === "tags") return (a.tags || []).length ? fmt(t.sumT, { x: a.tags.join(", ") }) + ex : t.sumNone;
+    return t.sumNone;
+  }
+  function validApply(a) { return a && (a.mode === "all" || (a.mode === "products" && (a.products || []).length) || (a.mode === "collections" && (a.collections || []).length) || (a.mode === "tags" && (a.tags || []).length)); }
+
+  async function loadSets() {
+    var d = await gql('{ shop { id sets: metafield(namespace:"sendart", key:"sets"){ value } def: metafield(namespace:"sendart", key:"default"){ value } } }');
+    S.shopId = d.shop.id;
+    if (d.shop.sets) { try { SETS = JSON.parse(d.shop.sets.value); } catch (e) { SETS = null; } }
+    if (!SETS || !Array.isArray(SETS.sets)) { SETS = await migrate(d.shop.def); await storeSets(); }
+  }
+  async function storeSets() { await setMeta([{ ownerId: S.shopId, namespace: "sendart", key: "sets", type: "json", value: JSON.stringify(SETS) }]); }
+
+  // First open after the update: turn the old per-product forms and "Whole store" into option sets (same results in the store)
+  async function migrate(defMf) {
+    var out = { v: 1, sets: [], owned: [], synced: null }, def = null;
+    try { def = defMf ? JSON.parse(defMf.value) : null; } catch (e) {}
+    if (def) out.sets.push({ id: sid(), name: t.storeSet, status: "active", apply: { mode: "all", exclude: [] }, cfg: def });
+    var groups = {}, order = [], after = null, offs = [];
+    for (var page = 0; page < 20; page++) {
+      var r = await gql('query($a:String){ products(first:250, after:$a){ nodes{ id title metafield(namespace:"sendart", key:"fields"){ value } } pageInfo{ hasNextPage endCursor } } }', { a: after });
+      r.products.nodes.forEach(function (p) {
+        if (!p.metafield) return; out.owned.push(p.id);
+        var v = p.metafield.value, c; try { c = JSON.parse(v); } catch (e) { return; }
+        if (c.off) { offs.push({ id: p.id, title: p.title }); return; }
+        if (!groups[v]) { groups[v] = { cfg: c, products: [] }; order.push(v); }
+        groups[v].products.push({ id: p.id, title: p.title });
+      });
+      if (!r.products.pageInfo.hasNextPage) break; after = r.products.pageInfo.endCursor;
+    }
+    order.forEach(function (v) { var g = groups[v], n = g.products.length;
+      out.sets.push({ id: sid(), name: n === 1 ? g.products[0].title : fmt(t.groupName, { t: g.products[0].title, n: n - 1 }), status: "active", apply: { mode: "products", products: g.products }, cfg: g.cfg }); });
+    if (def) out.sets[0].apply.exclude = offs;
+    return out;
   }
 
-  function open(p) {
-    S.current = p; S.tab = null; S.openId = null; var cfg = {};
-    try { cfg = p.metafield ? JSON.parse(p.metafield.value) : {}; } catch (e) {}
-    S.fields = ids(cfg.fields || []); S.title = cfg.title || t.titleDef;
-    // New products start in free mode; products saved before v2 keep their fields and start with free mode off
-    S.free = cfg.free ? Object.assign(defFree(), cfg.free, { on: true }) : Object.assign(defFree(), { on: !p.metafield });
-    S.extraI18n = cfg.i18n || {}; S.off = !!cfg.off;
+  // Product ids a set reaches (not used for "all")
+  async function resolve(a) {
+    var ids = {}, add = function (id) { ids[id] = 1; };
+    if (a.mode === "products") (a.products || []).forEach(function (p) { add(p.id); });
+    if (a.mode === "collections") {
+      for (var i = 0; i < (a.collections || []).length; i++) {
+        var after = null;
+        for (var pg = 0; pg < 20; pg++) {
+          var r = await gql("query($id:ID!,$a:String){ collection(id:$id){ products(first:250, after:$a){ nodes{ id } pageInfo{ hasNextPage endCursor } } } }", { id: a.collections[i].id, a: after });
+          if (!r.collection) break; r.collection.products.nodes.forEach(function (p) { add(p.id); });
+          if (!r.collection.products.pageInfo.hasNextPage) break; after = r.collection.products.pageInfo.endCursor;
+        }
+      }
+    }
+    if (a.mode === "tags" && (a.tags || []).length) {
+      var q = a.tags.map(function (x) { return "tag:'" + x.replace(/'/g, "\\'") + "'"; }).join(" OR "), aft = null;
+      for (var pg2 = 0; pg2 < 20; pg2++) {
+        var r2 = await gql("query($q:String,$a:String){ products(first:250, query:$q, after:$a){ nodes{ id } pageInfo{ hasNextPage endCursor } } }", { q: q, a: aft });
+        r2.products.nodes.forEach(function (p) { add(p.id); });
+        if (!r2.products.pageInfo.hasNextPage) break; aft = r2.products.pageInfo.endCursor;
+      }
+    }
+    if (a.mode !== "products") (a.exclude || []).forEach(function (p) { delete ids[p.id]; });
+    return Object.keys(ids);
+  }
+  // Several sets on one product stack in list order; field ids stay stable so carts keep their prices
+  function merge(list) {
+    var out = { v: 3, fields: [] }, used = {};
+    list.forEach(function (s) {
+      var c = s.cfg || {}, ren = {};
+      if (!out.title && c.title) { out.title = c.title; if (c.i18n) out.i18n = clone(c.i18n); }
+      (c.fields || []).forEach(function (f) { var id = used[f.id] ? s.id + "_" + f.id : f.id; if (id !== f.id) ren[f.id] = id; used[id] = 1; });
+      (c.fields || []).forEach(function (f) { var g = clone(f); if (ren[g.id]) g.id = ren[g.id]; if (g.showIf && ren[g.showIf.id]) g.showIf.id = ren[g.showIf.id]; out.fields.push(g); });
+      if (!out.free && c.free) out.free = clone(c.free);
+    });
+    return out;
+  }
+  // Writes what the store reads: product metafields (sendart.fields) and the store-wide form (sendart.default)
+  async function compile() {
+    var active = SETS.sets.filter(function (s) { return s.status !== "draft" && validApply(s.apply); });
+    var alls = active.filter(function (s) { return s.apply.mode === "all"; }), hit = {};
+    for (var i = 0; i < active.length; i++) {
+      var s = active[i];
+      if (s.apply.mode === "all") { (s.apply.exclude || []).forEach(function (p) { hit[p.id] = hit[p.id] || {}; }); continue; }
+      (await resolve(s.apply)).forEach(function (id) { (hit[id] = hit[id] || {})[s.id] = 1; });
+    }
+    var writes = [], owned = Object.keys(hit), shown = 0;
+    owned.forEach(function (pid) {
+      var list = active.filter(function (s) { return s.apply.mode === "all" ? !(s.apply.exclude || []).some(function (p) { return p.id === pid; }) : hit[pid][s.id]; });
+      if (list.length) shown++;
+      writes.push({ ownerId: pid, namespace: "sendart", key: "fields", type: "json", value: JSON.stringify(list.length ? merge(list) : { off: true }) });
+    });
+    var stale = (SETS.owned || []).filter(function (id) { return owned.indexOf(id) < 0; }).map(function (id) { return { ownerId: id, namespace: "sendart", key: "fields" }; });
+    if (alls.length) {
+      var dv = JSON.stringify(merge(alls));
+      writes.push({ ownerId: S.shopId, namespace: "sendart", key: "default", type: "json", value: dv });
+      if (S.ctId) writes.push({ ownerId: S.ctId, namespace: "sendart", key: "default", type: "json", value: dv });
+    } else {
+      stale.push({ ownerId: S.shopId, namespace: "sendart", key: "default" }); if (S.ctId) stale.push({ ownerId: S.ctId, namespace: "sendart", key: "default" });
+    }
+    await setMeta(writes);
+    for (var k = 0; k < stale.length; k += 25) await gql(MD, { m: stale.slice(k, k + 25) });
+    SETS.owned = owned; SETS.synced = new Date().toISOString();
+    await storeSets();
+    return { all: !!alls.length, n: shown };
+  }
+  async function autoSync() {
+    if (!SETS.sets.some(function (s) { return s.status !== "draft" && (s.apply.mode === "collections" || s.apply.mode === "tags"); })) return;
+    try { await compile(); } catch (e) { console.warn("SendArt sync", e); }
+  }
+
+  // ---------- Sets list ----------
+  function renderList() {
+    var box = $("setsList"), lim = LIMITS[S.plan];
+    $("editor").hidden = true; box.hidden = false;
+    $("s1").classList.toggle("done", SETS.sets.length > 0);
+    var h = '<section class="card"><div class="head"><div><h2>' + esc(t.navSets) + '</h2><p class="muted">' + esc(t.setsT) + "</p></div>" +
+      '<button type="button" class="primary" id="newSet">' + ic("plus") + esc(t.create) + "</button></div>";
+    if (!SETS.sets.length) {
+      h += '<div class="empty">' + esc(t.setsEmpty) + "</div>" + tplPicker();
+    } else {
+      h += '<div class="tblwrap"><table class="tbl"><thead><tr><th class="pri">#</th><th>' + esc(t.colName) + '</th><th class="hide-m">' + esc(t.colApply) + '</th><th class="hide-m">' + esc(t.colFields) + "</th><th>" + esc(t.colStatus) + "</th><th></th></tr></thead><tbody>";
+      SETS.sets.forEach(function (s, i) {
+        var on = s.status !== "draft";
+        h += '<tr class="row" data-i="' + i + '"><td class="pri">' + (i + 1) + '</td><td><div class="nmc"><button type="button" data-a="edit">' + esc(s.name || t.newSet) + "</button>" +
+          '<span class="muted" style="font-size:12px">' + esc(applySummary(s.apply)) + "</span></div></td>" +
+          '<td class="hide-m">' + esc(applySummary(s.apply)) + '</td><td class="hide-m">' + fieldCount(s.cfg) + "</td>" +
+          '<td><button type="button" class="st ' + (on ? "on" : "off") + '" data-a="status">' + esc(on ? t.active : t.draft) + "</button></td>" +
+          '<td><div class="act">' +
+          '<button type="button" class="ibtn hide-m" data-a="up" title="' + esc(t.mvUp) + '" aria-label="' + esc(t.mvUp) + '"' + (i ? "" : " disabled") + ">" + ic("up") + "</button>" +
+          '<button type="button" class="ibtn hide-m" data-a="down" title="' + esc(t.mvDown) + '" aria-label="' + esc(t.mvDown) + '"' + (i < SETS.sets.length - 1 ? "" : " disabled") + ">" + ic("down") + "</button>" +
+          '<button type="button" class="ibtn" data-a="edit" title="' + esc(t.edit) + '" aria-label="' + esc(t.edit) + '">' + ic("edit") + "</button>" +
+          '<button type="button" class="ibtn hide-m" data-a="dup" title="' + esc(t.dup) + '" aria-label="' + esc(t.dup) + '">' + ic("copy") + "</button>" +
+          '<button type="button" class="ibtn danger" data-a="del" title="' + esc(t.del) + '" aria-label="' + esc(t.del) + '">' + ic("trash") + "</button></div></td></tr>";
+      });
+      h += "</tbody></table></div>";
+      // the first column repeats the summary on small screens only
+      h = h.replace(/<span class="muted" style="font-size:12px">/g, '<span class="muted show-m" style="font-size:12px">');
+    }
+    if (S.plan === "free") h += '<p class="muted">' + esc(t.setLimit) + ' <a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a></p>";
+    box.innerHTML = h + "</section>";
+    $("newSet").onclick = function () { if (!SETS.sets.length) { box.querySelector(".tpl-grid").scrollIntoView({ behavior: "smooth" }); return; } showPicker(); };
+    wirePicker(box);
+    box.querySelectorAll("tr[data-i]").forEach(function (r) {
+      var i = +r.dataset.i, s = SETS.sets[i];
+      r.querySelectorAll("[data-a]").forEach(function (b) { b.onclick = async function () {
+        var a = b.dataset.a;
+        if (a === "edit") return openSet(s);
+        if (a === "del" && !b.classList.contains("danger-sure")) { b.classList.add("danger-sure"); b.innerHTML = esc(t.delQ); b.style.width = "auto"; b.style.padding = "0 10px"; setTimeout(function () { if (b.isConnected) renderList(); }, 4000); return; }
+        if (a === "status" && s.status === "draft" && activeCount() >= lim.sets) { toast(t.setLimit); return; }
+        if (a === "status") s.status = s.status === "draft" ? "active" : "draft";
+        if (a === "up" || a === "down") { var j = i + (a === "up" ? -1 : 1); SETS.sets[i] = SETS.sets[j]; SETS.sets[j] = s; }
+        if (a === "dup") { var c = clone(s); c.id = sid(); c.name = (s.name || "") + t.copySuffix; c.status = "draft"; SETS.sets.splice(i + 1, 0, c); }
+        if (a === "del") SETS.sets.splice(i, 1);
+        box.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+        try { a === "dup" ? await storeSets() : await compile(); toast(t.saved); } catch (e) { toast(t.saveErr + e.message); }
+        renderList();
+      }; });
+    });
+  }
+  function activeCount(except) { return SETS.sets.filter(function (s) { return s.status !== "draft" && s !== except; }).length; }
+  function tplPicker() {
+    return '<div class="subcard" id="picker"><b>' + esc(t.fromTpl) + '</b><div class="tpl-grid"><button type="button" class="tpl blank" data-new="">' + esc(t.blank) + "<span>" + esc(t.blankT) + "</span></button>" +
+      Object.keys(TEMPLATES).map(function (k) { var n = TEMPLATES[k].f.filter(function (f) { return !STAT[f.type]; }).length;
+        return '<button type="button" class="tpl" data-new="' + k + '">' + esc(TEMPLATES[k][L]) + "<span>" + esc(fmt(t.tplN, { n: n })) + "</span></button>"; }).join("") + "</div></div>";
+  }
+  function showPicker() {
+    var box = $("setsList"), old = box.querySelector("#picker"); if (old) { old.remove(); return; }
+    box.querySelector(".head").insertAdjacentHTML("afterend", tplPicker()); wirePicker(box);
+  }
+  function wirePicker(box) {
+    box.querySelectorAll("[data-new]").forEach(function (b) { b.onclick = function () {
+      var k = b.dataset.new, fields = k ? tplFields(k) : [];
+      var s = { id: sid(), name: k ? TEMPLATES[k][L] : "", status: activeCount() < LIMITS[S.plan].sets ? "active" : "draft", apply: { mode: SETS.sets.length ? "products" : "all", products: [], collections: [], tags: [], exclude: [] }, cfg: { v: 3, title: t.titleDef, fields: fields, free: k ? undefined : defFreeCfg() }, isNew: true };
+      openSet(s);
+    }; });
+  }
+  function defFreeCfg() { var F = defFree(); delete F.on; return F; }
+  function tplFields(k) {
+    var fs = clone(TEMPLATES[k].f), map = {};
+    fs.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; });
+    fs.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; });
+    return fs;
+  }
+
+  // ---------- Set editor ----------
+  function openSet(s) {
+    S.set = s; S.draft = clone(s); S.openId = null;
+    var cfg = S.draft.cfg || {};
+    S.draft.apply = Object.assign({ mode: "all", products: [], collections: [], tags: [], exclude: [] }, S.draft.apply || {});
+    S.fields = ids(clone(cfg.fields || [])); S.title = cfg.title || t.titleDef;
+    S.free = cfg.free ? Object.assign(defFree(), clone(cfg.free), { on: true }) : Object.assign(defFree(), { on: false });
+    S.extraI18n = clone(cfg.i18n || {});
     var has = function (k) { return (cfg.i18n && cfg.i18n[k]) || (cfg.free && cfg.free.i18n && cfg.free.i18n[k]) || (cfg.fields || []).some(function (f) { return f.i18n && f.i18n[k]; }); };
     OTHER = has("en") ? "en" : has("es") ? "es" : DEF_OTHER;
     S.titleOther = (S.extraI18n[OTHER] && S.extraI18n[OTHER].title) || "";
-    document.querySelectorAll(".prod").forEach(function (b) { b.classList.toggle("sel", b.__p === p); });
-    renderEditor();
+    $("setsList").hidden = true; $("editor").hidden = false;
+    renderEditor(); window.scrollTo(0, 0);
   }
 
+  // Field types grouped so merchants find them fast (like Globo's element list)
+  var GROUPS = [["gText", ["text", "textarea", "number", "email", "phone", "date", "color"]], ["gChoice", ["buttons", "select", "radio", "swatch", "imgswatch", "multi", "checkbox"]], ["gFile", ["file"]], ["gLayout", ["section", "heading", "paragraph"]]];
+
   function renderEditor() {
-    var lim = LIMITS[S.plan], host = S.current.store ? $("editorStore") : $("editor");
-    (S.current.store ? $("editor") : $("editorStore")).innerHTML = S.current.store ? '<div class="empty">' + esc(t.pick) + "</div>" : "";
+    var lim = LIMITS[S.plan], host = $("editor"), D = S.draft, on = D.status !== "draft";
     var nf = S.fields.filter(function (f) { return !STAT[f.type]; }).length;
-    if (!S.tab) S.tab = S.fields.length || !S.free.on ? "fields" : "free";
-    var tab = function (k, label, n) { return '<button type="button" data-tab="' + k + '"' + (S.tab === k ? ' class="on"' : "") + ">" + esc(label) + (n != null ? ' <span class="cnt">' + n + "</span>" : "") + "</button>"; };
-    var h = "<h2>" + esc(S.current.title) + "</h2>" +
-      (S.current.store ? '<p class="muted">' + esc(t.storeT) + "</p>" : "") +
-      '<div class="tabs" role="tablist">' + tab("fields", t.tabFields, nf) + tab("free", t.tabFree, S.free.on ? "✓" : null) + tab("general", t.tabGeneral) + "</div>" +
-      '<div class="tab" data-pane="fields">' +
-        '<p class="muted">' + esc(t.exT) + "</p>" +
-        '<div><p class="muted" style="margin-bottom:8px">' + esc(t.tpls) + '</p><div class="tpls">' + Object.keys(TEMPLATES).map(function (k) { return '<button type="button" data-tpl="' + k + '">' + esc(TEMPLATES[k][L]) + "</button>"; }).join("") + "</div></div>" +
-        '<div id="flist" style="display:flex;flex-direction:column;gap:8px"></div>' +
-        '<div><button type="button" id="add">' + esc(t.add) + "</button></div>" +
-        '<p class="muted">💲 ' + esc(t.priceT) + "</p></div>" +
-      '<div class="tab" data-pane="free"><div id="fbox"></div></div>' +
-      '<div class="tab" data-pane="general">' +
-        (S.current.store ? "" : '<label class="chk"><input type="checkbox" id="foff"' + (S.off ? " checked" : "") + "> " + esc(t.hide) + "</label>") +
-        "<label>" + esc(t.title) + '<input id="ftitle" value="' + esc(S.title) + '"></label>' +
-        "<label>" + esc(OL[OTHER].title[L]) + '<input id="ftitleO" value="' + esc(S.titleOther) + '" placeholder="' + esc(OL[OTHER].tph) + '"></label>' +
-        (S.plan === "free" ? '<p class="muted">' + esc(fmt(t.freeNote2, { f: lim.fields, m: lim.mb })) + '<a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a>" + esc(t.upgradeT) + "</p>" : "") +
-      "</div>" +
-      '<div class="savebar">' + (S.current.store ? "" : '<button type="button" id="copy">' + esc(t.copy) + "</button>") + '<span style="flex:1"></span>' +
-        '<button type="button" class="primary" id="save">' + esc(t.save) + "</button></div>";
+    var h = '<div class="etop"><button type="button" class="back ibtn" id="back" title="' + esc(t.back) + '" aria-label="' + esc(t.back) + '">' + ic("back") + "</button>" +
+        '<input id="sname" value="' + esc(D.name) + '" placeholder="' + esc(t.setNamePh) + '" aria-label="' + esc(t.setNamePh) + '" title="' + esc(t.setNameT) + '"></div>' +
+      '<div class="layout"><div class="maincol">' +
+        // 1. Options
+        '<section class="card"><div class="chead"><div><h2>' + esc(t.tabFields) + ' <span class="badge">' + nf + '</span></h2></div>' +
+          '<select id="tplSel" aria-label="' + esc(t.tplLoad) + '"><option value="">' + esc(t.tplLoad) + "</option>" + Object.keys(TEMPLATES).map(function (k) { return '<option value="' + k + '">' + esc(TEMPLATES[k][L]) + "</option>"; }).join("") + "</select></div>" +
+          '<p class="muted">' + esc(t.exT) + "</p>" +
+          '<div id="flist" style="display:flex;flex-direction:column;gap:8px"></div>' +
+          '<div class="addrow"><button type="button" class="primary" id="add">' + ic("plus") + esc(t.add) + "</button></div>" +
+          '<div class="types" id="types" hidden>' + GROUPS.map(function (g) { return "<div><h3>" + esc(t[g[0]]) + '</h3><div class="tg">' + g[1].map(function (k) { return '<button type="button" data-addt="' + k + '">' + esc(t.types[k]) + "</button>"; }).join("") + "</div></div>"; }).join("") + "</div>" +
+          '<p class="muted">' + esc(t.priceT) + "</p></section>" +
+        // 2. Free customization
+        '<section class="card"><div class="chead"><h2>' + esc(t.frTitle) + '</h2><label class="switch" title="' + esc(t.frOn) + '"><input type="checkbox" id="frOn" aria-label="' + esc(t.frOn) + '"' + (S.free.on ? " checked" : "") + "><span></span></label></div>" +
+          '<div id="fbox"></div></section>' +
+      '</div><div class="sidecol">' +
+        // Status
+        '<section class="card"><h2>' + esc(t.statusL) + '</h2><div class="seg" role="group" aria-label="' + esc(t.statusL) + '"><button type="button" data-st="active"' + (on ? ' class="on"' : "") + ">" + esc(t.active) + '</button><button type="button" data-st="draft"' + (on ? "" : ' class="on"') + ">" + esc(t.draft) + '</button></div><p class="muted" id="stHint">' + esc(on ? t.stOn : t.stOff) + "</p></section>" +
+        // Apply to
+        '<section class="card" id="apCard"><h2>' + esc(t.tabApply) + '</h2><div id="abox"></div></section>' +
+        // Title
+        '<section class="card"><h2>' + esc(t.tabGeneral) + "</h2>" +
+          "<label>" + esc(t.title) + '<input id="ftitle" value="' + esc(S.title) + '"></label>' +
+          "<label>" + esc(OL[OTHER].title[L]) + '<input id="ftitleO" value="' + esc(S.titleOther) + '" placeholder="' + esc(OL[OTHER].tph) + '"></label>' +
+          (S.plan === "free" ? '<p class="muted">' + esc(fmt(t.freeNote2, { f: lim.fields, m: lim.mb })) + '<a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a>" + esc(t.upgradeT) + "</p>" : "") +
+        "</section>" +
+      "</div></div>" +
+      '<div class="savebar"><span class="muted" id="asum">' + esc(applySummary(D.apply)) + '</span><span style="flex:1"></span><button type="button" id="cancel">' + esc(t.cancel) + "</button>" +
+        '<button type="button" class="primary" id="save">' + esc(t.saveSet) + "</button></div>";
     host.innerHTML = h;
-    var showTab = function () { host.querySelectorAll("[data-pane]").forEach(function (p) { p.hidden = p.dataset.pane !== S.tab; }); host.querySelectorAll("[data-tab]").forEach(function (b) { b.classList.toggle("on", b.dataset.tab === S.tab); }); };
-    host.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.tab = b.dataset.tab; showTab(); }; });
-    showTab();
+    $("sname").oninput = function (e) { D.name = e.target.value; };
+    host.querySelectorAll("[data-st]").forEach(function (b) { b.onclick = function () {
+      if (b.dataset.st === "active" && D.status === "draft" && activeCount(S.set) >= lim.sets) { toast(t.setLimit); return; }
+      D.status = b.dataset.st; host.querySelectorAll("[data-st]").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("stHint").textContent = D.status === "draft" ? t.stOff : t.stOn; }; });
+    $("back").onclick = $("cancel").onclick = function () { S.set = null; renderList(); window.scrollTo(0, 0); };
     $("ftitle").oninput = function (e) { S.title = e.target.value; };
     $("ftitleO").oninput = function (e) { S.titleOther = e.target.value; };
-    host.querySelectorAll("[data-tpl]").forEach(function (b) { b.onclick = function () { S.fields = JSON.parse(JSON.stringify(TEMPLATES[b.dataset.tpl].f));
-      // Keep the product's main language: if it was set up in the other language, swap the template texts
-      if (OTHER !== DEF_OTHER) S.fields.forEach(function (f) { var tr = f.i18n[DEF_OTHER], mine = {}; ["label", "help", "options"].forEach(function (k) { if (f[k] != null) mine[k] = f[k]; if (tr[k] != null) f[k] = tr[k]; else delete f[k]; }); f.i18n = {}; f.i18n[OTHER] = mine; }); var map = {}; S.fields.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; }); S.fields.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; }); S.openId = null; renderEditorKeep(); }; });
-    $("add").onclick = function () { var f = { id: rid(), type: "text", label: "", required: false }; S.fields.push(f); S.openId = f.id; renderFields(); };
+    $("frOn").onchange = function (e) { S.free.on = e.target.checked; renderFree(); renderFields(); };
+    $("tplSel").onchange = function (e) { var k = e.target.value; if (!k) return; S.fields = tplFields(k);
+      // Keep the set's main language: if it was set up in the other language, swap the template texts
+      if (OTHER !== DEF_OTHER) S.fields.forEach(function (f) { var tr = f.i18n[DEF_OTHER], mine = {}; ["label", "help", "options"].forEach(function (k) { if (f[k] != null) mine[k] = f[k]; if (tr[k] != null) f[k] = tr[k]; else delete f[k]; }); f.i18n = {}; f.i18n[OTHER] = mine; });
+      S.openId = null; renderEditorKeep(); };
+    $("add").onclick = function () { var p = $("types"); p.hidden = !p.hidden; if (!p.hidden) p.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
+    host.querySelectorAll("[data-addt]").forEach(function (b) { b.onclick = function () {
+      var f = { id: rid(), type: b.dataset.addt, label: "", required: false }; if (CHO[f.type]) f.options = ["", ""];
+      S.fields.push(f); S.openId = f.id; $("types").hidden = true; renderFields();
+      var c = $("flist").lastElementChild; if (c) { c.scrollIntoView({ behavior: "smooth", block: "center" }); var i = c.querySelector('[data-k="label"]'); if (i) i.focus({ preventScroll: true }); }
+    }; });
     $("save").onclick = save;
-    if ($("foff")) $("foff").onchange = function (e) { S.off = e.target.checked; };
-    if ($("copy")) $("copy").onclick = copyTo;
     renderFree();
+    renderApply();
     renderFields();
+  }
+
+  // "Apply to": all products, specific products, collections or tags (+ exclusions)
+  function renderApply() {
+    var A = S.draft.apply, box = $("abox");
+    var card = function (m, title, desc) { return '<label class="ap' + (A.mode === m ? " on" : "") + '"><input type="radio" name="apm" value="' + m + '"' + (A.mode === m ? " checked" : "") + "><span><b>" + esc(title) + "</b><span>" + esc(desc) + "</span></span></label>"; };
+    var chips = function (list, key) { return (list || []).length ? '<div class="chips">' + list.map(function (x, j) { return '<span class="chip">' + esc(x.title) + '<button type="button" data-rmc="' + key + '" data-j="' + j + '" aria-label="' + esc(t.remove + " " + x.title) + '">' + ic("x") + "</button></span>"; }).join("") + "</div>" : '<p class="muted">' + esc(t.nothing) + "</p>"; };
+    var h = '<div class="apgrid">' + card("all", t.apAll, t.apAllT) + card("products", t.apProducts, t.apProductsT) + card("collections", t.apCollections, t.apCollectionsT) + card("tags", t.apTags, t.apTagsT) + "</div>";
+    if (A.mode === "products") h += '<div class="subcard">' + chips(A.products, "products") + '<div><button type="button" data-pick="product">' + ic("plus") + esc(t.pickProducts) + "</button></div></div>";
+    if (A.mode === "collections") h += '<div class="subcard">' + chips(A.collections, "collections") + '<div><button type="button" data-pick="collection">' + ic("plus") + esc(t.pickColl) + "</button></div></div>";
+    if (A.mode === "tags") h += '<div class="subcard"><label>' + esc(t.tagsL) + '<input id="atags" value="' + esc((A.tags || []).join(", ")) + '" placeholder="' + esc(t.tagsPh) + '"></label></div>';
+    if (A.mode !== "products") h += '<div class="subcard"><b>' + esc(t.exclude) + '</b><p class="muted">' + esc(t.excludeT) + "</p>" + chips(A.exclude, "exclude") + '<div><button type="button" data-pick="exclude">' + ic("plus") + esc(t.pickEx) + "</button></div></div>";
+    box.innerHTML = h;
+    var sum = function () { $("asum").textContent = applySummary(A); };
+    box.querySelectorAll('[name="apm"]').forEach(function (r) { r.onchange = function () { A.mode = r.value; renderApply(); sum(); }; });
+    box.querySelectorAll("[data-rmc]").forEach(function (b) { b.onclick = function () { A[b.dataset.rmc].splice(+b.dataset.j, 1); renderApply(); sum(); }; });
+    var tg = $("atags"); if (tg) tg.oninput = function () { A.tags = tg.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean); sum(); };
+    box.querySelectorAll("[data-pick]").forEach(function (b) { b.onclick = async function () {
+      var k = b.dataset.pick, key = k === "product" ? "products" : k === "collection" ? "collections" : "exclude";
+      try {
+        var picked = await shopify.resourcePicker({ type: k === "collection" ? "collection" : "product", multiple: true, filter: { variants: false }, selectionIds: (A[key] || []).map(function (x) { return { id: x.id }; }) });
+        if (!picked) return;
+        A[key] = picked.map(function (p) { return { id: p.id, title: p.title }; });
+        renderApply(); sum();
+      } catch (e) { toast(t.saveErr + e.message); }
+    }; });
   }
 
   // Free customization mode settings
   function renderFree() {
     var F = S.free, o = (F.i18n && F.i18n[OTHER]) || {};
     var ck = function (k, label) { return '<label class="chk"><input type="checkbox" data-fr="' + k + '"' + (F[k] !== false ? " checked" : "") + "> " + esc(label) + "</label>"; };
-    var h = '<div class="free' + (F.on ? " on" : "") + '"><label class="chk big"><input type="checkbox" data-fr="on"' + (F.on ? " checked" : "") + '> <span><b>' + esc(t.frTitle) + '</b> · ' + esc(t.frOn) + '</span></label>' +
+    var h = '<div class="free' + (F.on ? " on" : "") + '">' +
       '<p class="muted">' + esc(t.frT) + "</p>";
     if (F.on) {
       h += '<label>' + esc(t.frPlaces) + '<input data-frl="places" value="' + esc((F.places || []).join(", ")) + '" placeholder="' + esc(t.frPlacesPh) + '"><span class="muted">' + esc(t.frPlacesT) + "</span></label>" +
@@ -317,7 +577,7 @@
     h += "</div>";
     var box = $("fbox"); box.innerHTML = h;
     var list = function (v) { return v.split(",").map(function (x) { return x.trim(); }).filter(Boolean); };
-    box.querySelectorAll("[data-fr]").forEach(function (c) { c.onchange = function () { F[c.dataset.fr] = c.checked; if (c.dataset.fr === "on") renderFree(); }; });
+    box.querySelectorAll("[data-fr]").forEach(function (c) { c.onchange = function () { F[c.dataset.fr] = c.checked; }; });
     box.querySelectorAll("[data-frl]").forEach(function (c) { c.oninput = function () { F.places = list(c.value); }; });
     box.querySelectorAll("[data-frn]").forEach(function (c) { c.oninput = function () { F[c.dataset.frn] = c.value === "" ? undefined : Number(c.value); }; });
     box.querySelectorAll("[data-frs]").forEach(function (c) { c.oninput = function () { F.help = c.value; }; });
@@ -379,9 +639,9 @@
         '<input data-op type="number" min="0" step="0.01" placeholder="0.00" value="' + esc((f.prices || [])[j] || "") + '">' +
         (f.type === "swatch" ? '<input data-oc type="color" value="' + esc((f.colors || [])[j] || "#cccccc") + '">' :
           f.type === "imgswatch" ? '<span class="oimg">' + ((f.images || [])[j] ? '<img alt="" src="' + esc(f.images[j]) + '">' : "") + '<input data-oi value="' + esc((f.images || [])[j]) + '" placeholder="https://"><label class="btn up">' + esc(t.oUpload) + '<input data-of type="file" accept="image/*" hidden></label></span>' : "<span></span>") +
-        '<span class="omv"><button type="button" data-om="-1" aria-label="' + esc(t.up) + '">↑</button><button type="button" data-ox aria-label="' + esc(t.remove) + '">✕</button></span></div>';
+        '<span class="omv"><button type="button" class="ibtn" data-om="-1" aria-label="' + esc(t.up) + '">' + ic("up") + '</button><button type="button" class="ibtn" data-ox aria-label="' + esc(t.remove) + '">' + ic("x") + "</button></span></div>";
     });
-    return h + '<button type="button" data-oa>' + esc(t.oAdd) + "</button></div>";
+    return h + '<button type="button" data-oa>' + ic("plus") + esc(t.oAdd) + "</button></div>";
   }
   function arr(f, k, n) { f[k] = f[k] || []; while (f[k].length < n) f[k].push(k === "options" ? "" : null); return f[k]; }
   function optsWire(d, f) {
@@ -440,7 +700,7 @@
       var pr = CHO[f.type] ? (f.prices || []).filter(function (x) { return +x; }).length : +f.price || +f.priceChar;
       card.innerHTML = '<button type="button" class="fhead" aria-expanded="' + open + '">' + (isSec ? '<span class="num">' + sn + "</span>" : '<span class="dot"></span>') + '<span class="nm' + ((f.label || "").trim() ? "" : " ph") + '">' + esc((f.label || "").trim() || t.unnamed) + "</span>" +
         '<span class="badge">' + esc(t.types[f.type] || f.type) + (CHO[f.type] ? " · " + (f.options || []).filter(Boolean).length + " " + esc(t.optsN) : "") + "</span>" +
-        (pr ? '<span class="badge p">💲</span>' : "") + (f.required ? '<span class="badge r">' + esc(t.req) + "</span>" : "") + (f.showIf && f.showIf.id ? '<span class="badge">⚡</span>' : "") + '<span class="chev"></span></button>';
+        (pr ? '<span class="badge p">' + esc(t.bPrice) + "</span>" : "") + (f.required ? '<span class="badge r">' + esc(t.req) + "</span>" : "") + (f.showIf && f.showIf.id ? '<span class="badge">' + esc(t.bCond) + "</span>" : "") + '<span class="chev"></span></button>';
       card.querySelector(".fhead").onclick = function () { S.openId = open ? null : f.id; renderFields(); };
       box.appendChild(card);
       if (!open) return;
@@ -473,7 +733,7 @@
         "<label>" + esc(OL[OTHER].help) + '<input data-o="help" value="' + esc(o.help) + '"></label>' +
         '</div><p class="muted" style="margin:6px 0 0">' + esc(OL[OTHER].note[L]) + "</p></details>";
       if (!STAT[f.type]) h += condHtml(f, i);
-      h += '<div class="row"><button type="button" data-mv="-1" aria-label="' + esc(t.up) + '">↑</button><button type="button" data-mv="1" aria-label="' + esc(t.down) + '">↓</button><span style="flex:1"></span><button type="button" class="danger" data-rm>' + esc(t.remove) + "</button></div>";
+      h += '<div class="row"><button type="button" class="ibtn" data-mv="-1" aria-label="' + esc(t.up) + '" title="' + esc(t.up) + '">' + ic("up") + '</button><button type="button" class="ibtn" data-mv="1" aria-label="' + esc(t.down) + '" title="' + esc(t.down) + '">' + ic("down") + '</button><span style="flex:1"></span><button type="button" class="danger" data-rm>' + ic("trash") + esc(t.remove) + "</button></div>";
       d.innerHTML = h;
       d.querySelectorAll("[data-k]").forEach(function (inp) {
         inp.addEventListener(inp.tagName === "SELECT" || inp.type === "checkbox" ? "change" : "input", function () {
@@ -504,7 +764,6 @@
   // Builds the metafield JSON from the editor (null = invalid, a toast explains why)
   function buildCfg() {
     var lim = LIMITS[S.plan];
-    if (S.off && !S.current.store) return { off: true };
     var bad = null;
     var clean = S.fields.filter(function (f) { return (f.label || "").trim(); }).map(function (f) {
       var o = {}; Object.keys(f).forEach(function (k) { if (f[k] !== undefined && f[k] !== "" && f[k] !== false && f[k] !== null) o[k] = f[k]; });
@@ -557,59 +816,45 @@
     }
   }
   async function save() {
-    var cfg = buildCfg(); if (!cfg) return;
-    var btn = $("save"); btn.disabled = true;
+    var D = S.draft, cfg = buildCfg(); if (!cfg) return;
+    if (!validApply(D.apply)) { $("apCard").scrollIntoView({ behavior: "smooth", block: "center" }); toast(t.needApply); return; }
+    if (!(D.name || "").trim()) D.name = applySummary(D.apply);
+    if (D.status !== "draft" && activeCount(S.set) >= LIMITS[S.plan].sets) { toast(t.setLimit); return; }
+    var btn = $("save"); btn.disabled = true; toast(t.applying);
+    var prev = clone(SETS);
     try {
-      var val = JSON.stringify(cfg);
-      if (S.current.store) {
-        var empty = !cfg.free && !cfg.fields.length, m = [];
-        if (empty) {
-          var dm = [{ ownerId: S.shopId, namespace: "sendart", key: "default" }]; if (S.ctId) dm.push({ ownerId: S.ctId, namespace: "sendart", key: "default" });
-          await gql("mutation($m:[MetafieldIdentifierInput!]!){ metafieldsDelete(metafields:$m){ userErrors{ message } } }", { m: dm });
-        } else {
-          m.push({ ownerId: S.shopId, namespace: "sendart", key: "default", type: "json", value: val });
-          if (S.ctId) m.push({ ownerId: S.ctId, namespace: "sendart", key: "default", type: "json", value: val });
-          await setMeta(m);
-        }
-        S.storeCfg = empty ? null : cfg; S.storeItem.metafield = empty ? null : { value: val };
-      } else await setMeta([{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: val }]);
-      toast(t.saved); await loadProducts($("q").value);
-      if (S.current.store) open(S.storeItem);
-      else { var p = S.products.filter(function (x) { return x.id === S.current.id; })[0]; if (p) open(p); }
-    } catch (e) { toast(t.saveErr + e.message); }
-    btn.disabled = false;
-  }
-  // Same form on many products in one go (App Bridge product picker)
-  async function copyTo() {
-    var cfg = buildCfg(); if (!cfg) return;
-    var picked = await shopify.resourcePicker({ type: "product", multiple: true, filter: { variants: false } });
-    if (!picked || !picked.length) return;
-    try {
-      var val = JSON.stringify(cfg);
-      await setMeta(picked.map(function (p) { return { ownerId: p.id, namespace: "sendart", key: "fields", type: "json", value: val }; }).concat([{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: val }]));
-      toast(fmt(t.copied, { n: picked.length })); await loadProducts($("q").value);
-    } catch (e) { toast(t.saveErr + e.message); }
+      var s = { id: D.id, name: D.name.trim(), status: D.status, apply: D.apply, cfg: cfg };
+      var i = SETS.sets.indexOf(S.set); if (i >= 0) SETS.sets[i] = s; else SETS.sets.push(s);
+      var r = await compile();
+      S.set = null; renderList(); window.scrollTo(0, 0);
+      toast(s.status === "draft" ? t.saved : s.apply.mode === "all" ? t.appliedAll : fmt(t.appliedN, { n: r.n }));
+    } catch (e) { SETS = prev; toast(t.saveErr + e.message); btn.disabled = false; }
   }
 
   // Sections of the panel
   function go(sec) {
     document.querySelectorAll("[data-nav]").forEach(function (b) { b.classList.toggle("on", b.dataset.nav === sec); });
     document.querySelectorAll(".page").forEach(function (p) { p.hidden = p.id !== "sec-" + sec; });
-    if (sec === "store" && S.storeItem && !(S.current && S.current.store)) open(S.storeItem);
-    if (sec === "products" && S.current && S.current.store) { S.current = null; $("editor").innerHTML = '<div class="empty">' + esc(t.pick) + "</div>"; }
+    if (sec === "sets" && SETS) { S.set = null; renderList(); }
     if (sec === "settings") settings();
     window.scrollTo(0, 0);
   }
   document.querySelectorAll("[data-nav]").forEach(function (b) { b.onclick = function () { go(b.dataset.nav); }; });
-  document.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
+  $("s1").querySelector("[data-go]").onclick = function () { go("sets"); if (SETS && SETS.sets.length) showPicker(); };
   function settings() {
     $("planInfo").textContent = $("plan").textContent; $("plansBtn2").href = $("plansBtn").href; $("themeBtn2").href = $("themeBtn").href;
     $("ctInfo").textContent = S.ctId ? t.ctOk : t.ctOff + (S.ctErr || "");
     $("ctInfo").style.color = S.ctId ? "var(--ok)" : "var(--err)";
     $("ctRetry").hidden = !!S.ctId;
+    var d = SETS && SETS.synced ? new Date(SETS.synced).toLocaleString(L) : t.never;
+    $("syncInfo").textContent = fmt(t.syncInfo, { d: d });
   }
   $("ctRetry").onclick = async function () { S.ctErr = null; await ensureCartTransform(); settings(); };
+  $("syncNow").onclick = async function () {
+    var b = $("syncNow"); b.disabled = true;
+    try { var r = await compile(); toast(fmt(t.synced, { n: r.n })); } catch (e) { toast(t.saveErr + e.message); }
+    b.disabled = false; settings();
+  };
 
-  var tmr; $("q").addEventListener("input", function (e) { clearTimeout(tmr); tmr = setTimeout(function () { loadProducts(e.target.value); }, 300); });
-  start().catch(function (e) { $("plist").innerHTML = '<p class="muted">' + esc(t.loadErr + e.message) + "</p>"; });
+  start().catch(function (e) { $("setsList").innerHTML = '<p class="muted">' + esc(t.loadErr + e.message) + "</p>"; });
 })();
