@@ -11,7 +11,7 @@
   var I = {
     en: {
       gText: "Text and data", gChoice: "Choices", gFile: "Files", gLayout: "Layout", tplLoad: "Load a template…", stOn: "Shoppers see this set on its products.", stOff: "Saved but hidden from shoppers.",
-      navSets: "Option sets", langL: "Language", setsT: "Create a set of options once and apply it to all products, specific products, collections or tags. When a product matches several active sets, they stack in this order.",
+      navSets: "Option sets", langL: "Language", extrasPaid: "On the Free plan your options work, but extras ($) are only charged on Pro and Business.", setsT: "Create a set of options once and apply it to all products, specific products, collections or tags. When a product matches several active sets, they stack in this order.",
       create: "Create option set", colName: "Option set", colApply: "Applies to", colFields: "Options", colStatus: "Status", active: "Active", draft: "Draft",
       edit: "Edit", dup: "Duplicate", del: "Delete", delQ: "Delete", copySuffix: " (copy)", setsEmpty: "You don’t have option sets yet. Start from a template or a blank set.",
       blank: "Blank set", blankT: "Start from scratch", fromTpl: "Start with a template or a blank set", tplN: "{n} options ready to edit", back: "Option sets", cancel: "Cancel",
@@ -34,7 +34,7 @@
       noProducts: "No products match that name.", fields1: "field", fieldsN: "fields", noFields: "No fields",
       title: "Title above the fields", titleOther: "Title in Spanish (for shoppers browsing in Spanish)", titleDef: "Customize your order", titlePh: "Personaliza tu pedido",
       tpls: "Quick templates:", add: "Add field", save: "Save", empty: "No extra fields. Turn on free customization above, use a template or add a field.",
-      freeNote: "Free plan: up to {f} fields per product and files up to {m} MB. ", upgrade: "Upgrade your plan", upgradeT: " for unlimited fields and 100 MB files.",
+      freeNote: "Free plan: up to {f} fields per product and files up to {m} MB. ", upgrade: "Upgrade your plan", upgradeT: " to charge extras and accept 100 MB files.",
       fname: "Field name", fnamePh: "e.g. Your design", type: "Type", req: "Required", help: "Help for the shopper (optional)",
       opts: "Options (comma separated)", maxc: "Max. characters", ftypes: "Allowed file types", maxmb: "Max. MB",
       pw: "Print width (in)", ph: "Print height (in)", dpi: "Minimum DPI", dpiT: "With the print size, SendArt warns shoppers if their image will look blurry.",
@@ -49,7 +49,7 @@
       frTypes: "Accepted files", frAll: "Any format", frOther: "Places and message in the other language", frNeed: "Turn on text or files for the free customization.",
       exTitle: "Extra fields (optional)", exT: "Ask for anything else with your own fields: sizes, dates, dropdowns… They can appear or hide depending on another answer.",
       qTitle: "Print-quality warning (optional)", freeMode: "Free customization", noSetup: "Not set up",
-      freeNote2: "Free plan: 1 active option set, up to 3 customizations per order line, {f} extra fields and files up to {m} MB. ",
+      freeNote2: "Free plan: unlimited option sets and fields, up to 3 free customizations per order line and files up to {m} MB. ",
       navHome: "Home", navProducts: "Products", navSettings: "Settings", s1b: "Create option set", whatTitle: "What you can do",
       f1: "Any option type", f1t: "Buttons, color and image swatches, dropdowns, multiple choice, text, dates and file uploads.",
       f2: "Charge for extras", f2t: "Add a price to any option or per letter. It’s added in the cart and checkout on every Shopify plan.",
@@ -68,7 +68,7 @@
     },
     es: {
       gText: "Texto y datos", gChoice: "Opciones para escoger", gFile: "Archivos", gLayout: "Organización", tplLoad: "Cargar una plantilla…", stOn: "Los clientes ven este conjunto en sus productos.", stOff: "Guardado, pero oculto para los clientes.",
-      navSets: "Conjuntos de opciones", langL: "Idioma", setsT: "Crea un conjunto de opciones una vez y aplícalo a todos los productos, a productos específicos, a colecciones o a etiquetas. Si un producto coincide con varios conjuntos activos, se suman en este orden.",
+      navSets: "Conjuntos de opciones", langL: "Idioma", extrasPaid: "En el plan Gratis tus opciones funcionan, pero los recargos ($) solo se cobran en Pro y Business.", setsT: "Crea un conjunto de opciones una vez y aplícalo a todos los productos, a productos específicos, a colecciones o a etiquetas. Si un producto coincide con varios conjuntos activos, se suman en este orden.",
       create: "Crear conjunto", colName: "Conjunto", colApply: "Se aplica a", colFields: "Opciones", colStatus: "Estado", active: "Activo", draft: "Borrador",
       edit: "Editar", dup: "Duplicar", del: "Eliminar", delQ: "Eliminar", copySuffix: " (copia)", setsEmpty: "Aún no tienes conjuntos de opciones. Empieza con una plantilla o con un conjunto en blanco.",
       blank: "Conjunto en blanco", blankT: "Empieza desde cero", fromTpl: "Empieza con una plantilla o en blanco", tplN: "{n} opciones listas para editar", back: "Conjuntos", cancel: "Cancelar",
@@ -91,7 +91,7 @@
       noProducts: "No hay productos con ese nombre.", fields1: "campo", fieldsN: "campos", noFields: "Sin campos",
       title: "Título encima de los campos", titleOther: "Título en inglés (para clientes que compran en inglés)", titleDef: "Personaliza tu pedido", titlePh: "Customize your order",
       tpls: "Plantillas rápidas:", add: "Añadir campo", save: "Guardar", empty: "Sin campos adicionales. Activa la personalización libre arriba, usa una plantilla o añade un campo.",
-      freeNote: "Plan Gratis: hasta {f} campos por producto y archivos de hasta {m} MB. ", upgrade: "Mejora tu plan", upgradeT: " para campos ilimitados y archivos de 100 MB.",
+      freeNote: "Plan Gratis: hasta {f} campos por producto y archivos de hasta {m} MB. ", upgrade: "Mejora tu plan", upgradeT: " para cobrar recargos y recibir archivos de 100 MB.",
       fname: "Nombre del campo", fnamePh: "Ej.: Tu diseño", type: "Tipo", req: "Obligatorio", help: "Ayuda para el cliente (opcional)",
       opts: "Opciones (separadas por coma)", maxc: "Máx. caracteres", ftypes: "Tipos permitidos", maxmb: "Máx. MB",
       pw: "Ancho de impresión (pulg.)", ph: "Alto de impresión (pulg.)", dpi: "DPI mínimo", dpiT: "Con el tamaño de impresión, SendArt avisa al cliente si su imagen se verá borrosa.",
@@ -106,7 +106,7 @@
       frTypes: "Archivos aceptados", frAll: "Cualquier formato", frOther: "Ubicaciones y mensaje en el otro idioma", frNeed: "Activa texto o archivos en la personalización libre.",
       exTitle: "Campos adicionales (opcional)", exT: "Pide cualquier otra cosa con tus propios campos: tallas, fechas, desplegables… Pueden aparecer u ocultarse según otra respuesta.",
       qTitle: "Aviso de calidad de impresión (opcional)", freeMode: "Personalización libre", noSetup: "Sin configurar",
-      freeNote2: "Plan Gratis: 1 conjunto activo, hasta 3 personalizaciones por artículo, {f} campos adicionales y archivos de hasta {m} MB. ",
+      freeNote2: "Plan Gratis: conjuntos y campos ilimitados, hasta 3 personalizaciones libres por artículo y archivos de hasta {m} MB. ",
       navHome: "Inicio", navProducts: "Productos", navSettings: "Ajustes", s1b: "Crear conjunto", whatTitle: "Lo que puedes hacer",
       f1: "Cualquier tipo de opción", f1t: "Botones, muestras de color e imagen, desplegables, selección múltiple, texto, fechas y subida de archivos.",
       f2: "Cobrar extras", f2t: "Ponle precio a cualquier opción o por letra. Se suma en el carrito y el pago en cualquier plan de Shopify.",
@@ -141,7 +141,7 @@
   function fmt(s, o) { return s.replace(/\{(\w)\}/g, function (_, k) { return o[k]; }); }
 
   var PRE_LAUNCH = true;
-  var LIMITS = { none: { fields: 0, mb: 25, sets: 0 }, free: { fields: 3, mb: 25, sets: 1 }, pro: { fields: 99, mb: 100, sets: 999 }, business: { fields: 99, mb: 100, sets: 999 } };
+  var LIMITS = { none: { fields: 0, mb: 25, sets: 0, extras: false }, free: { fields: 999, mb: 25, sets: 999, extras: false }, pro: { fields: 999, mb: 100, sets: 999, extras: true }, business: { fields: 999, mb: 100, sets: 999, extras: true } };
   var PLAN_LABEL = { none: t.none, free: t.free, pro: "Pro", business: "Business" };
   var TYPES = ["text", "textarea", "number", "email", "phone", "date", "color", "select", "radio", "buttons", "swatch", "imgswatch", "multi", "checkbox", "file", "section", "heading", "paragraph"];
   var CHO = { select: 1, radio: 1, buttons: 1, swatch: 1, imgswatch: 1, multi: 1 }, STAT = { heading: 1, paragraph: 1, section: 1 };
@@ -233,7 +233,7 @@
     renderList();
     // Merchants who already have sets land on Option sets; new ones on Home (the 3 steps)
     go(SETS.sets.length ? "sets" : "home");
-    autoSync();
+    if (SETS.sets.length && SETS.plan !== S.plan) { try { await compile(); } catch (e) { console.warn("SendArt plan sync", e); } } else autoSync();
   }
 
   async function syncPlan() {
@@ -352,7 +352,14 @@
       (c.fields || []).forEach(function (f) { var g = clone(f); if (ren[g.id]) g.id = ren[g.id]; if (g.showIf && ren[g.showIf.id]) g.showIf.id = ren[g.showIf.id]; out.fields.push(g); });
       if (!out.free && c.free) out.free = clone(c.free);
     });
+    if (!LIMITS[S.plan].extras) noExtras(out);
     return out;
+  }
+  // Free plan: options are kept in the set but no extra is charged (Pro and Business only)
+  function noExtras(c) {
+    (c.fields || []).forEach(function (f) { delete f.prices; delete f.price; delete f.priceChar; });
+    if (c.free) delete c.free.price;
+    return c;
   }
   // Writes what the store reads: product metafields (sendart.fields) and the store-wide form (sendart.default)
   async function compile() {
@@ -379,7 +386,7 @@
     }
     await setMeta(writes);
     for (var k = 0; k < stale.length; k += 25) await gql(MD, { m: stale.slice(k, k + 25) });
-    SETS.owned = owned; SETS.synced = new Date().toISOString();
+    SETS.owned = owned; SETS.synced = new Date().toISOString(); SETS.plan = S.plan;
     await storeSets();
     return { all: !!alls.length, n: shown };
   }
@@ -416,7 +423,7 @@
       // the first column repeats the summary on small screens only
       h = h.replace(/<span class="muted" style="font-size:12px">/g, '<span class="muted show-m" style="font-size:12px">');
     }
-    if (S.plan === "free") h += '<p class="muted">' + esc(t.setLimit) + ' <a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a></p>";
+    if (S.plan === "free") h += '<p class="muted">' + esc(t.extrasPaid) + ' <a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a></p>";
     box.innerHTML = h + "</section>";
     $("newSet").onclick = function () { if (!SETS.sets.length) { box.querySelector(".tpl-grid").scrollIntoView({ behavior: "smooth" }); return; } showPicker(); };
     wirePicker(box);
@@ -489,7 +496,7 @@
         // 1. Options
         '<section class="card"><div class="chead"><div><h2>' + esc(t.tabFields) + ' <span class="badge">' + nf + '</span></h2></div>' +
           '<select id="tplSel" aria-label="' + esc(t.tplLoad) + '"><option value="">' + esc(t.tplLoad) + "</option>" + Object.keys(TEMPLATES).map(function (k) { return '<option value="' + k + '">' + esc(TEMPLATES[k][L]) + "</option>"; }).join("") + "</select></div>" +
-          '<p class="muted">' + esc(t.exT) + "</p>" +
+          '<p class="muted">' + esc(t.exT) + "</p>" + (lim.extras ? "" : '<p class="muted" style="color:var(--vd);background:#F3F1FF;border-radius:10px;padding:10px 12px">' + esc(t.extrasPaid) + ' <a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a></p>") +
           '<div id="flist" style="display:flex;flex-direction:column;gap:8px"></div>' +
           '<div class="addrow"><button type="button" class="primary" id="add">' + ic("plus") + esc(t.add) + "</button></div>" +
           '<div class="types" id="types" hidden>' + GROUPS.map(function (g) { return "<div><h3>" + esc(t[g[0]]) + '</h3><div class="tg">' + g[1].map(function (k) { return '<button type="button" data-addt="' + k + '">' + esc(t.types[k]) + "</button>"; }).join("") + "</div></div>"; }).join("") + "</div>" +
