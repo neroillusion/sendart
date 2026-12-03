@@ -33,7 +33,12 @@
       exTitle: "Extra fields (optional)", exT: "Ask for anything else with your own fields: sizes, dates, dropdowns… They can appear or hide depending on another answer.",
       qTitle: "Print-quality warning (optional)", freeMode: "Free customization", noSetup: "Not set up",
       freeNote2: "Free plan: up to 3 customizations per order line, {f} extra fields and files up to {m} MB. ",
-      types: { text: "Text", textarea: "Long text", number: "Number", select: "Dropdown", radio: "Single choice", checkbox: "Checkbox", date: "Date", color: "Color", file: "File upload" }
+      oLabel: "Option", oPrice: "Extra $", oColor: "Color", oImage: "Image URL", oUpload: "Upload", oUploading: "Uploading…", oAdd: "+ Add option", oOther: "In English",
+      fPrice: "Extra if answered ($)", fPriceChar: "Extra per letter ($)", minSel: "Min. choices", maxSel: "Max. choices", maxFiles: "Max. files", frPrice: "Extra per customization ($)",
+      store: "Whole store", storeT: "Form for every product without its own setup", storeH: "Whole store · products without their own setup",
+      hide: "Hide SendArt on this product", copy: "Copy to other products", copied: "Copied to {n} products", ctOn: "Price extras are charged at checkout", ctOff: "Couldn’t turn on price extras: ",
+      needLabels: "Every option needs a name.", upErr: "Couldn’t upload the image: ", priceT: "Extras are added to the product price in the cart and checkout. Discount codes still apply.",
+      types: { text: "Text", textarea: "Long text", number: "Number", email: "Email", phone: "Phone", date: "Date", color: "Color picker", select: "Dropdown", radio: "Single choice (list)", buttons: "Buttons", swatch: "Color swatches", imgswatch: "Image swatches", multi: "Multiple choice", checkbox: "Checkbox", file: "File upload", heading: "Heading", paragraph: "Paragraph" }
     },
     es: {
       plan: "Plan:", seePlans: "Ver planes", none: "Sin plan", free: "Gratis", test: "Modo de prueba (tienda de desarrollo)", cShow: "Mostrar este campo", cAlways: "Siempre", cIf: "Solo si…", cNot: "Ocultar si…", cField: "Campo", cAny: "tiene respuesta", cChecked: "está marcado", cPick: "La respuesta es alguna de:", cNone: "Añade un campo arriba de este para usar condiciones.", cHint: "Las condiciones usan los campos que están arriba.", nMin: "Mínimo", nMax: "Máximo", nStep: "Intervalo",
@@ -61,7 +66,12 @@
       exTitle: "Campos adicionales (opcional)", exT: "Pide cualquier otra cosa con tus propios campos: tallas, fechas, desplegables… Pueden aparecer u ocultarse según otra respuesta.",
       qTitle: "Aviso de calidad de impresión (opcional)", freeMode: "Personalización libre", noSetup: "Sin configurar",
       freeNote2: "Plan Gratis: hasta 3 personalizaciones por artículo, {f} campos adicionales y archivos de hasta {m} MB. ",
-      types: { text: "Texto", textarea: "Texto largo", number: "Número", select: "Desplegable", radio: "Opción única", checkbox: "Casilla", date: "Fecha", color: "Color", file: "Subir archivo" }
+      oLabel: "Opción", oPrice: "Recargo $", oColor: "Color", oImage: "URL de la imagen", oUpload: "Subir", oUploading: "Subiendo…", oAdd: "+ Añadir opción", oOther: "En inglés",
+      fPrice: "Recargo si lo llenan ($)", fPriceChar: "Recargo por letra ($)", minSel: "Mín. opciones", maxSel: "Máx. opciones", maxFiles: "Máx. archivos", frPrice: "Recargo por personalización ($)",
+      store: "Toda la tienda", storeT: "Formulario para los productos sin configuración propia", storeH: "Toda la tienda · productos sin configuración propia",
+      hide: "Ocultar SendArt en este producto", copy: "Copiar a otros productos", copied: "Copiado a {n} productos", ctOn: "Los recargos se cobran en el carrito y el pago", ctOff: "No se pudo activar el cobro de recargos: ",
+      needLabels: "Cada opción necesita un nombre.", upErr: "No se pudo subir la imagen: ", priceT: "Los recargos se suman al precio del producto en el carrito y el pago. Los cupones de descuento siguen funcionando.",
+      types: { text: "Texto", textarea: "Texto largo", number: "Número", email: "Email", phone: "Teléfono", date: "Fecha", color: "Selector de color", select: "Desplegable", radio: "Opción única (lista)", buttons: "Botones", swatch: "Muestras de color", imgswatch: "Muestras con imagen", multi: "Selección múltiple", checkbox: "Casilla", file: "Subir archivo", heading: "Título", paragraph: "Párrafo" }
     }
   };
   var t = I[L];
@@ -83,7 +93,8 @@
   var PRE_LAUNCH = true;
   var LIMITS = { none: { fields: 0, mb: 25 }, free: { fields: 3, mb: 25 }, pro: { fields: 99, mb: 100 }, business: { fields: 99, mb: 100 } };
   var PLAN_LABEL = { none: t.none, free: t.free, pro: "Pro", business: "Business" };
-  var TYPES = ["text", "textarea", "number", "select", "radio", "checkbox", "date", "color", "file"];
+  var TYPES = ["text", "textarea", "number", "email", "phone", "date", "color", "select", "radio", "buttons", "swatch", "imgswatch", "multi", "checkbox", "file", "heading", "paragraph"];
+  var CHO = { select: 1, radio: 1, buttons: 1, swatch: 1, imgswatch: 1, multi: 1 }, STAT = { heading: 1, paragraph: 1 };
   var FILE_TYPES = ["png", "jpg", "jpeg", "webp", "heic", "pdf", "svg", "ai", "eps", "psd", "tiff", "cdr", "dxf", "dst", "pes", "zip", "rar", "docx", "txt"];
   function defFree() { return { on: true, places: [], text: true, files: true, notes: true, brief: true, links: true, custom: true, required: true, max: 10, maxFiles: 5, accept: [] }; }
 
@@ -94,7 +105,7 @@
       tf({ id: "fl1", type: "file", required: true, accept: ["png", "jpg", "pdf", "ai", "svg", "zip"] }, { label: "Your file", help: "Upload the file we should use for your order." }, { label: "Tu archivo", help: "Sube el archivo que usaremos para tu pedido." }),
       tf({ id: "fl2", type: "textarea", maxLength: 500 }, { label: "Instructions" }, { label: "Instrucciones" })] },
     text: { en: "Text or logo", es: "Texto o logo", f: [
-      tf({ id: "tx1", type: "radio", required: true }, { label: "What do you want to add?", options: ["Text", "Logo", "Text and logo"] }, { label: "¿Qué quieres añadir?", options: ["Texto", "Logo", "Texto y logo"] }),
+      tf({ id: "tx1", type: "buttons", required: true, prices: [0, 5, 8] }, { label: "What do you want to add?", options: ["Text", "Logo", "Text and logo"] }, { label: "¿Qué quieres añadir?", options: ["Texto", "Logo", "Texto y logo"] }),
       tf({ id: "tx2", type: "text", required: true, maxLength: 40, showIf: { id: "tx1", v: "0|2" } }, { label: "Your text" }, { label: "Tu texto" }),
       tf({ id: "tx3", type: "select", showIf: { id: "tx1", v: "0|2" } }, { label: "Font", options: ["Classic", "Modern", "Script"] }, { label: "Fuente", options: ["Clásica", "Moderna", "Script"] }),
       tf({ id: "tx4", type: "file", required: true, accept: ["png", "svg", "ai", "pdf"], showIf: { id: "tx1", v: "1|2" } }, { label: "Your logo" }, { label: "Tu logo" })] },
@@ -110,9 +121,14 @@
       tf({ id: "gf4", type: "date" }, { label: "Date you need it" }, { label: "Fecha que lo necesitas" })] },
     shirts: { en: "Apparel", es: "Ropa", f: [
       tf({ id: "sh1", type: "file", required: true, accept: ["png", "jpg", "pdf", "svg", "ai", "eps", "psd"] }, { label: "Your design", help: "Any file: logo, photo or design." }, { label: "Tu diseño", help: "Cualquier archivo: logo, foto o diseño." }),
-      tf({ id: "sh2", type: "select", required: true }, { label: "Placement", options: ["Front", "Back", "Front and back"] }, { label: "Ubicación", options: ["Frente", "Espalda", "Frente y espalda"] }),
-      tf({ id: "sh3", type: "checkbox", checkedValue: t.yes }, { label: "Add a name on the back" }, { label: "Añadir nombre en la espalda" }),
-      tf({ id: "sh4", type: "text", required: true, maxLength: 20, showIf: { id: "sh3" } }, { label: "Name" }, { label: "Nombre" })] }
+      tf({ id: "sh2", type: "buttons", required: true, prices: [0, 0, 6] }, { label: "Placement", options: ["Front", "Back", "Front and back"] }, { label: "Ubicación", options: ["Frente", "Espalda", "Frente y espalda"] }),
+      tf({ id: "sh5", type: "swatch", required: true, colors: ["#111111", "#ffffff", "#c8102e", "#d4af37"], prices: [0, 0, 0, 3] }, { label: "Print color", options: ["Black", "White", "Red", "Gold"] }, { label: "Color de impresión", options: ["Negro", "Blanco", "Rojo", "Dorado"] }),
+      tf({ id: "sh3", type: "checkbox", checkedValue: t.yes, price: 4 }, { label: "Add a name on the back" }, { label: "Añadir nombre en la espalda" }),
+      tf({ id: "sh4", type: "text", required: true, maxLength: 20, showIf: { id: "sh3" } }, { label: "Name" }, { label: "Nombre" })] },
+    engrave: { en: "Engraving", es: "Grabado", f: [
+      tf({ id: "en1", type: "text", required: true, maxLength: 25, priceChar: 0.5 }, { label: "Text to engrave" }, { label: "Texto a grabar" }),
+      tf({ id: "en2", type: "buttons", required: true, prices: [0, 0, 2] }, { label: "Font", options: ["Classic", "Modern", "Script"] }, { label: "Fuente", options: ["Clásica", "Moderna", "Script"] }),
+      tf({ id: "en3", type: "multi", prices: [5, 8], maxSel: 2 }, { label: "Extras", options: ["Gift box", "Rush order"] }, { label: "Extras", options: ["Caja de regalo", "Pedido urgente"] })] }
   };
 
   var S = { plan: "none", shop: "", installId: null, products: [], current: null, fields: [], title: "", titleOther: "" };
@@ -148,7 +164,7 @@
     var plansUrl = "https://admin.shopify.com/store/" + handle + "/charges/sendart/pricing_plans";
     $("plansBtn").href = plansUrl;
     $("themeBtn").href = "https://" + S.shop + "/admin/themes/current/editor?template=product&addAppBlockId=" + CLIENT_ID + "/sendart-fields&target=mainSection";
-    await Promise.all([syncPlan(), ensureDefinition()]);
+    await Promise.all([syncPlan(), ensureDefinition(), ensureCartTransform()]);
     if (S.plan === "none") {
       $("nopl").hidden = false; $("nopl-btn").href = plansUrl;
       $("main").hidden = true;
@@ -162,6 +178,16 @@
     await gql("mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ message } } }",
       { m: [{ ownerId: S.installId, namespace: "sendart", key: "plan", type: "single_line_text_field", value: S.plan }] });
   }
+  // Price extras: one cart transform per shop, running the "sendart-pricing" function (works on every plan)
+  async function ensureCartTransform() {
+    try {
+      var d = await gql("{ cartTransforms(first:10){ nodes{ id functionId } } }");
+      if (d.cartTransforms.nodes.length) { S.ctId = d.cartTransforms.nodes[0].id; return; }
+      var r = await gql('mutation { cartTransformCreate(functionHandle:"sendart-pricing", blockOnFailure:false){ cartTransform{ id } userErrors{ message } } }');
+      if (r.cartTransformCreate.userErrors.length) throw new Error(r.cartTransformCreate.userErrors[0].message);
+      S.ctId = r.cartTransformCreate.cartTransform.id;
+    } catch (e) { console.warn("SendArt cart transform", e); S.ctErr = e.message; }
+  }
   async function ensureDefinition() {
     try {
       await gql('mutation { metafieldDefinitionCreate(definition:{ name:"SendArt · fields", namespace:"sendart", key:"fields", type:"json", ownerType:PRODUCT, description:"SendArt custom fields", access:{ storefront: PUBLIC_READ } }){ userErrors{ code message } } }');
@@ -169,6 +195,11 @@
   }
 
   async function loadProducts(q) {
+    if (!S.storeItem) {
+      var sd = await gql('{ shop { id metafield(namespace:"sendart", key:"default"){ value } } }');
+      S.shopId = sd.shop.id; try { S.storeCfg = sd.shop.metafield ? JSON.parse(sd.shop.metafield.value) : null; } catch (e) {}
+      S.storeItem = { id: S.shopId, title: t.storeH, store: true, metafield: sd.shop.metafield };
+    }
     var d = await gql("query($q:String){ products(first:30, query:$q, sortKey:TITLE){ nodes{ id title status featuredMedia{ preview{ image{ url(transform:{maxWidth:80}) } } } metafield(namespace:\"sendart\", key:\"fields\"){ value } } } }", { q: q || null });
     S.products = d.products.nodes;
     $("s1").classList.toggle("done", S.products.some(function (p) { return p.metafield; }));
@@ -176,12 +207,18 @@
     S.products.forEach(function (p) {
       var b = document.createElement("button"); b.className = "prod" + (S.current && S.current.id === p.id ? " sel" : ""); b.type = "button";
       var img = p.featuredMedia && p.featuredMedia.preview && p.featuredMedia.preview.image ? '<img alt="" src="' + esc(p.featuredMedia.preview.image.url) + '">' : '<span class="ph"></span>';
-      var n = 0, fr = false; try { var pc = p.metafield ? JSON.parse(p.metafield.value) : {}; n = (pc.fields || []).length; fr = !!pc.free; } catch (e) {}
-      var lab = [fr ? t.freeMode : "", n ? n + " " + (n === 1 ? t.fields1 : t.fieldsN) : ""].filter(Boolean).join(" + ") || t.noSetup;
+      var n = 0, fr = false, off = false; try { var pc = p.metafield ? JSON.parse(p.metafield.value) : {}; n = (pc.fields || []).length; fr = !!pc.free; off = !!pc.off; } catch (e) {}
+      var lab = off ? t.hide : [fr ? t.freeMode : "", n ? n + " " + (n === 1 ? t.fields1 : t.fieldsN) : ""].filter(Boolean).join(" + ") || (S.storeCfg ? t.store : t.noSetup);
       b.innerHTML = img + "<span>" + esc(p.title) + "<small>" + esc(lab) + "</small></span>";
-      b.onclick = function () { open(p); };
+      b.onclick = function () { open(p); }; b.__p = p;
       $("plist").appendChild(b);
     });
+    // Store-wide form: shop metafield (theme) + cart transform metafield (price function)
+    var sb = document.createElement("button"); sb.type = "button"; sb.className = "prod store" + (S.current && S.current.store ? " sel" : "");
+    var sl = S.storeCfg ? [S.storeCfg.free ? t.freeMode : "", (S.storeCfg.fields || []).length ? S.storeCfg.fields.length + " " + t.fieldsN : ""].filter(Boolean).join(" + ") : t.storeT;
+    sb.innerHTML = '<span class="ph">🌐</span><span>' + esc(t.store) + "<small>" + esc(sl || t.noSetup) + "</small></span>";
+    sb.__p = S.storeItem; sb.onclick = function () { open(S.storeItem); };
+    $("plist").insertBefore(sb, $("plist").firstChild);
   }
 
   function open(p) {
@@ -190,24 +227,29 @@
     S.fields = ids(cfg.fields || []); S.title = cfg.title || t.titleDef;
     // New products start in free mode; products saved before v2 keep their fields and start with free mode off
     S.free = cfg.free ? Object.assign(defFree(), cfg.free, { on: true }) : Object.assign(defFree(), { on: !p.metafield });
-    S.extraI18n = cfg.i18n || {};
+    S.extraI18n = cfg.i18n || {}; S.off = !!cfg.off;
     var has = function (k) { return (cfg.i18n && cfg.i18n[k]) || (cfg.free && cfg.free.i18n && cfg.free.i18n[k]) || (cfg.fields || []).some(function (f) { return f.i18n && f.i18n[k]; }); };
     OTHER = has("en") ? "en" : has("es") ? "es" : DEF_OTHER;
     S.titleOther = (S.extraI18n[OTHER] && S.extraI18n[OTHER].title) || "";
-    document.querySelectorAll(".prod").forEach(function (b, i) { b.classList.toggle("sel", S.products[i] === p); });
+    document.querySelectorAll(".prod").forEach(function (b) { b.classList.toggle("sel", b.__p === p); });
     renderEditor();
   }
 
   function renderEditor() {
     var lim = LIMITS[S.plan];
     var h = "<h2>" + esc(S.current.title) + "</h2>" +
+      (S.current.store ? '<p class="muted">' + esc(t.storeT) + "</p>" : '<label class="chk"><input type="checkbox" id="foff"' + (S.off ? " checked" : "") + "> " + esc(t.hide) + "</label>") +
+      (S.ctErr ? '<p class="muted" style="color:var(--err)">' + esc(t.ctOff + S.ctErr) + "</p>" : "") +
+      '<div id="fbody"' + (S.off ? " hidden" : "") + ">" +
       "<label>" + esc(t.title) + '<input id="ftitle" value="' + esc(S.title) + '"></label>' +
       "<label>" + esc(OL[OTHER].title[L]) + '<input id="ftitleO" value="' + esc(S.titleOther) + '" placeholder="' + esc(OL[OTHER].tph) + '"></label>' +
       '<div id="fbox"></div>' +
       '<h2 style="margin-top:6px">' + esc(t.exTitle) + '</h2><p class="muted">' + esc(t.exT) + '</p>' +
       '<div><p class="muted" style="margin-bottom:8px">' + esc(t.tpls) + '</p><div class="tpls">' + Object.keys(TEMPLATES).map(function (k) { return '<button type="button" data-tpl="' + k + '">' + esc(TEMPLATES[k][L]) + "</button>"; }).join("") + "</div></div>" +
       '<div id="flist" style="display:flex;flex-direction:column;gap:12px"></div>' +
-      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="add">' + esc(t.add) + '</button><span style="flex:1"></span>' +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="add">' + esc(t.add) + "</button></div>" +
+      '<p class="muted">💲 ' + esc(t.priceT) + "</p></div>" +
+      '<div class="row" style="display:flex;gap:8px;flex-wrap:wrap">' + (S.current.store ? "" : '<button type="button" id="copy">' + esc(t.copy) + "</button>") + '<span style="flex:1"></span>' +
       '<button type="button" class="primary" id="save">' + esc(t.save) + "</button></div>" +
       (S.plan === "free" ? '<p class="muted">' + esc(fmt(t.freeNote2, { f: lim.fields, m: lim.mb })) + '<a href="' + esc($("plansBtn").href) + '" target="_top">' + esc(t.upgrade) + "</a>" + esc(t.upgradeT) + "</p>" : "");
     $("editor").innerHTML = h;
@@ -218,6 +260,8 @@
       if (OTHER !== DEF_OTHER) S.fields.forEach(function (f) { var tr = f.i18n[DEF_OTHER], mine = {}; ["label", "help", "options"].forEach(function (k) { if (f[k] != null) mine[k] = f[k]; if (tr[k] != null) f[k] = tr[k]; else delete f[k]; }); f.i18n = {}; f.i18n[OTHER] = mine; }); var map = {}; S.fields.forEach(function (f) { var n = rid(); map[f.id] = n; f.id = n; }); S.fields.forEach(function (f) { if (f.showIf) f.showIf.id = map[f.showIf.id]; }); renderEditorKeep(); }; });
     $("add").onclick = function () { S.fields.push({ id: rid(), type: "text", label: "", required: false }); renderFields(); };
     $("save").onclick = save;
+    if ($("foff")) $("foff").onchange = function (e) { S.off = e.target.checked; $("fbody").hidden = S.off; };
+    if ($("copy")) $("copy").onclick = copyTo;
     renderFree();
     renderFields();
   }
@@ -233,6 +277,7 @@
         '<div class="row">' + ck("text", t.frText) + ck("files", t.frFiles) + ck("notes", t.frNotes) + ck("custom", t.frCustom) + ck("brief", t.frBrief) + ck("links", t.frLinks) + ck("required", t.frReq) + "</div>" +
         '<div class="two-col"><label>' + esc(t.frMax) + '<input type="number" min="1" max="20" data-frn="max" value="' + esc(F.max || 10) + '"></label>' +
         "<label>" + esc(t.frMaxF) + '<input type="number" min="1" max="10" data-frn="maxFiles" value="' + esc(F.maxFiles || 5) + '"></label></div>' +
+        '<label>' + esc(t.frPrice) + '<input type="number" min="0" step="0.01" data-frn="price" value="' + esc(F.price) + '" placeholder="0.00"></label>' +
         "<label>" + esc(t.frHelp) + '<input data-frs="help" value="' + esc(F.help) + '" placeholder="' + esc(t.frHelpPh) + '"></label>' +
         '<details><summary>' + esc(t.frTypes) + ": " + esc(F.accept && F.accept.length ? F.accept.join(", ").toUpperCase() : t.frAll) + '</summary><div class="row" style="margin-top:8px">' +
         '<label class="chk"><input type="checkbox" data-fall' + (F.accept && F.accept.length ? "" : " checked") + "> " + esc(t.frAll) + "</label>" +
@@ -246,7 +291,7 @@
     var list = function (v) { return v.split(",").map(function (x) { return x.trim(); }).filter(Boolean); };
     box.querySelectorAll("[data-fr]").forEach(function (c) { c.onchange = function () { F[c.dataset.fr] = c.checked; if (c.dataset.fr === "on") renderFree(); }; });
     box.querySelectorAll("[data-frl]").forEach(function (c) { c.oninput = function () { F.places = list(c.value); }; });
-    box.querySelectorAll("[data-frn]").forEach(function (c) { c.oninput = function () { F[c.dataset.frn] = Number(c.value) || undefined; }; });
+    box.querySelectorAll("[data-frn]").forEach(function (c) { c.oninput = function () { F[c.dataset.frn] = c.value === "" ? undefined : Number(c.value); }; });
     box.querySelectorAll("[data-frs]").forEach(function (c) { c.oninput = function () { F.help = c.value; }; });
     box.querySelectorAll("[data-fro]").forEach(function (c) { c.oninput = function () {
       F.i18n = F.i18n || {}; var x = F.i18n[OTHER] = F.i18n[OTHER] || {}, v = c.dataset.fro === "places" ? list(c.value) : c.value.trim();
@@ -263,7 +308,7 @@
 
   // Conditional logic: a field can depend on any field above it (option indexes work in both languages)
   function condHtml(f, i) {
-    var prev = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && (p.label || "").trim(); });
+    var prev = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && !STAT[p.type] && (p.label || "").trim(); });
     var c = f.showIf || {}, mode = !c.id ? "" : c.not ? "not" : "if";
     if (c.id && !prev.some(function (p) { return p.id === c.id; })) { mode = ""; }
     var h = '<div class="full cond"><label>' + esc(t.cShow) + ' <select data-cm><option value="">' + esc(t.cAlways) + '</option>' +
@@ -272,7 +317,7 @@
     if (mode) {
       var src = prev.filter(function (p) { return p.id === c.id; })[0];
       h += ' <label>' + esc(t.cField) + ' <select data-cf>' + prev.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === c.id ? " selected" : "") + ">" + esc(p.label) + "</option>"; }).join("") + "</select></label>";
-      if (src.type === "select" || src.type === "radio") {
+      if (CHO[src.type]) {
         var sel = c.v ? String(c.v).split("|") : [];
         h += '<p class="muted" style="margin:6px 0 4px">' + esc(t.cPick) + '</p><div class="row">' + (src.options || []).map(function (o, j) {
           return '<label class="chk"><input type="checkbox" data-cv="' + j + '"' + (sel.indexOf(String(j)) >= 0 ? " checked" : "") + "> " + esc(o) + "</label>"; }).join("") + "</div>";
@@ -284,7 +329,7 @@
     var m = d.querySelector("[data-cm]"), cf = d.querySelector("[data-cf]");
     if (m) m.onchange = function () {
       if (!m.value) delete f.showIf;
-      else { var i = S.fields.indexOf(f), first = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && (p.label || "").trim(); }).pop(); f.showIf = { id: (f.showIf && f.showIf.id) || first.id }; if (m.value === "not") f.showIf.not = true; }
+      else { var i = S.fields.indexOf(f), first = S.fields.slice(0, i).filter(function (p) { return p.type !== "file" && !STAT[p.type] && (p.label || "").trim(); }).pop(); f.showIf = { id: (f.showIf && f.showIf.id) || first.id }; if (m.value === "not") f.showIf.not = true; }
       renderFields();
     };
     if (cf) cf.onchange = function () { f.showIf = { id: cf.value, not: f.showIf && f.showIf.not || undefined }; renderFields(); };
@@ -292,6 +337,67 @@
       var v = Array.prototype.map.call(d.querySelectorAll("[data-cv]:checked"), function (y) { return y.dataset.cv; }).join("|");
       if (v) f.showIf.v = v; else delete f.showIf.v;
     }; });
+  }
+
+  // Options of a choice field: name, name in the other language, extra price, swatch color or image
+  function optsHtml(f) {
+    var o = (f.i18n && f.i18n[OTHER]) || {}, op = f.options = f.options || [];
+    if (!op.length) op.push("");
+    var h = '<div class="full opts"><div class="orow ohead"><span>' + esc(t.oLabel) + "</span><span>" + esc(OL[OTHER].head[L].split(" · ")[0]) + "</span><span>" + esc(t.oPrice) + "</span>" +
+      (f.type === "swatch" ? "<span>" + esc(t.oColor) + "</span>" : f.type === "imgswatch" ? "<span>" + esc(t.oImage) + "</span>" : "<span></span>") + "<span></span></div>";
+    op.forEach(function (v, j) {
+      h += '<div class="orow" data-j="' + j + '"><input data-ol value="' + esc(v) + '" placeholder="' + esc(t.oLabel) + " " + (j + 1) + '">' +
+        '<input data-oo value="' + esc((o.options || [])[j]) + '">' +
+        '<input data-op type="number" min="0" step="0.01" placeholder="0.00" value="' + esc((f.prices || [])[j] || "") + '">' +
+        (f.type === "swatch" ? '<input data-oc type="color" value="' + esc((f.colors || [])[j] || "#cccccc") + '">' :
+          f.type === "imgswatch" ? '<span class="oimg">' + ((f.images || [])[j] ? '<img alt="" src="' + esc(f.images[j]) + '">' : "") + '<input data-oi value="' + esc((f.images || [])[j]) + '" placeholder="https://"><label class="btn up">' + esc(t.oUpload) + '<input data-of type="file" accept="image/*" hidden></label></span>' : "<span></span>") +
+        '<span class="omv"><button type="button" data-om="-1" aria-label="' + esc(t.up) + '">↑</button><button type="button" data-ox aria-label="' + esc(t.remove) + '">✕</button></span></div>';
+    });
+    return h + '<button type="button" data-oa>' + esc(t.oAdd) + "</button></div>";
+  }
+  function arr(f, k, n) { f[k] = f[k] || []; while (f[k].length < n) f[k].push(k === "options" ? "" : null); return f[k]; }
+  function optsWire(d, f) {
+    var other = function () { f.i18n = f.i18n || {}; f.i18n[OTHER] = f.i18n[OTHER] || {}; return arr(f.i18n[OTHER], "options", f.options.length); };
+    d.querySelectorAll(".orow[data-j]").forEach(function (r) {
+      var j = +r.dataset.j, q = function (s) { return r.querySelector(s); };
+      q("[data-ol]").oninput = function (e) { f.options[j] = e.target.value; };
+      q("[data-oo]").oninput = function (e) { other()[j] = e.target.value; };
+      q("[data-op]").oninput = function (e) { arr(f, "prices", f.options.length)[j] = e.target.value === "" ? 0 : Number(e.target.value); };
+      if (q("[data-oc]")) q("[data-oc]").oninput = function (e) { arr(f, "colors", f.options.length)[j] = e.target.value; };
+      if (q("[data-oi]")) q("[data-oi]").oninput = function (e) { arr(f, "images", f.options.length)[j] = e.target.value.trim(); };
+      if (q("[data-of]")) q("[data-of]").onchange = function (e) {
+        var file = e.target.files[0]; if (!file) return;
+        var lb = q("label.up"); lb.firstChild.textContent = t.oUploading;
+        uploadImage(file).then(function (url) { arr(f, "images", f.options.length)[j] = url; renderFields(); })
+          .catch(function (err) { toast(t.upErr + err.message); lb.firstChild.textContent = t.oUpload; });
+      };
+      var move = function (to) {
+        ["options", "prices", "colors", "images"].forEach(function (k) { if (f[k]) { var a = arr(f, k, f.options.length), x = a[j]; a.splice(j, 1); if (to != null) a.splice(to, 0, x); } });
+        if (f.i18n && f.i18n[OTHER] && f.i18n[OTHER].options) { var a = other(), x = a[j]; a.splice(j, 1); if (to != null) a.splice(to, 0, x); }
+        renderFields();
+      };
+      q("[data-om]").onclick = function () { if (j > 0) move(j - 1); };
+      q("[data-ox]").onclick = function () { move(null); };
+    });
+    var add = d.querySelector("[data-oa]"); if (add) add.onclick = function () { f.options.push(""); renderFields(); };
+  }
+  // Swatch images go to the store's Files (staged upload) and are referenced by their CDN URL
+  async function uploadImage(file) {
+    var r = await gql("mutation($i:[StagedUploadInput!]!){ stagedUploadsCreate(input:$i){ stagedTargets{ url resourceUrl parameters{ name value } } userErrors{ message } } }",
+      { i: [{ resource: "IMAGE", filename: file.name, mimeType: file.type || "image/png", httpMethod: "POST" }] });
+    var tg = r.stagedUploadsCreate.stagedTargets[0]; if (!tg) throw new Error((r.stagedUploadsCreate.userErrors[0] || {}).message || "upload");
+    var fd = new FormData(); tg.parameters.forEach(function (p) { fd.append(p.name, p.value); }); fd.append("file", file);
+    var up = await fetch(tg.url, { method: "POST", body: fd }); if (!up.ok) throw new Error("HTTP " + up.status);
+    var c = await gql("mutation($f:[FileCreateInput!]!){ fileCreate(files:$f){ files{ id } userErrors{ message } } }", { f: [{ originalSource: tg.resourceUrl, contentType: "IMAGE" }] });
+    if (c.fileCreate.userErrors.length) throw new Error(c.fileCreate.userErrors[0].message);
+    var id = c.fileCreate.files[0].id;
+    for (var k = 0; k < 20; k++) {
+      await new Promise(function (ok) { setTimeout(ok, 1200); });
+      var n = await gql("query($id:ID!){ node(id:$id){ ... on MediaImage { fileStatus image{ url(transform:{maxWidth:300}) } } } }", { id: id });
+      if (n.node && n.node.image && n.node.image.url) return n.node.image.url;
+      if (n.node && n.node.fileStatus === "FAILED") throw new Error("FAILED");
+    }
+    throw new Error("timeout");
   }
 
   function renderFields() {
@@ -304,7 +410,11 @@
         "<label>" + esc(t.type) + '<select data-k="type">' + typeOpts + "</select></label>" +
         '<label class="chk" style="align-self:end"><input type="checkbox" data-k="required"' + (f.required ? " checked" : "") + "> " + esc(t.req) + "</label>" +
         '<label class="full">' + esc(t.help) + '<input data-k="help" value="' + esc(f.help) + '"></label>';
-      if (f.type === "select" || f.type === "radio") h += '<label class="full">' + esc(t.opts) + '<input data-k="options" value="' + esc((f.options || []).join(", ")) + '"></label>';
+      if (CHO[f.type]) h += optsHtml(f);
+      else if (!STAT[f.type]) h += "<label>" + esc(t.fPrice) + '<input type="number" min="0" step="0.01" data-k="price" value="' + esc(f.price) + '" placeholder="0.00"></label>';
+      if (f.type === "text" || f.type === "textarea") h += "<label>" + esc(t.fPriceChar) + '<input type="number" min="0" step="0.01" data-k="priceChar" value="' + esc(f.priceChar) + '" placeholder="0.00"></label>';
+      if (f.type === "multi") h += "<label>" + esc(t.minSel) + '<input type="number" min="0" data-k="minSel" value="' + esc(f.minSel) + '"></label><label>' + esc(t.maxSel) + '<input type="number" min="1" data-k="maxSel" value="' + esc(f.maxSel) + '"></label>';
+      if (f.type === "file") h += "<label>" + esc(t.maxFiles) + '<input type="number" min="1" max="20" data-k="maxFiles" value="' + esc(f.maxFiles || 1) + '"></label>';
       if (f.type === "number") h += "<label>" + esc(t.nMin) + '<input type="number" step="any" data-k="min" value="' + esc(f.min) + '"></label><label>' + esc(t.nMax) + '<input type="number" step="any" data-k="max" value="' + esc(f.max) + '"></label><label>' + esc(t.nStep) + '<input type="number" step="any" min="0" data-k="step" value="' + esc(f.step) + '"></label>';
       if (f.type === "text" || f.type === "textarea") h += "<label>" + esc(t.maxc) + '<input type="number" min="1" data-k="maxLength" value="' + esc(f.maxLength) + '"></label>';
       if (f.type === "file") {
@@ -321,7 +431,6 @@
       h += '<details class="full"' + (o.label ? "" : " open") + "><summary>" + esc(OL[OTHER].head[L]) + '</summary><div class="grid-en">' +
         "<label>" + esc(OL[OTHER].name) + '<input data-o="label" value="' + esc(o.label) + '" placeholder="' + esc(OL[OTHER].ph) + '"></label>' +
         "<label>" + esc(OL[OTHER].help) + '<input data-o="help" value="' + esc(o.help) + '"></label>' +
-        ((f.type === "select" || f.type === "radio") ? '<label class="full">' + esc(OL[OTHER].opts) + '<input data-o="options" value="' + esc((o.options || []).join(", ")) + '"></label>' : "") +
         '</div><p class="muted" style="margin:6px 0 0">' + esc(OL[OTHER].note[L]) + "</p></details>";
       h += condHtml(f, i);
       h += '<div class="row"><button type="button" data-mv="-1" aria-label="' + esc(t.up) + '">↑</button><button type="button" data-mv="1" aria-label="' + esc(t.down) + '">↓</button><span style="flex:1"></span><button type="button" class="danger" data-rm>' + esc(t.remove) + "</button></div>";
@@ -330,7 +439,7 @@
         inp.addEventListener(inp.tagName === "SELECT" || inp.type === "checkbox" ? "change" : "input", function () {
           var k = inp.dataset.k, v = inp.type === "checkbox" ? inp.checked : inp.value;
           if (k === "options") v = v.split(",").map(function (s) { return s.trim(); }).filter(Boolean);
-          if (["maxLength", "maxMB", "printWidthIn", "printHeightIn", "minDPI", "min", "max", "step"].indexOf(k) >= 0) v = v === "" ? undefined : Number(v);
+          if (["maxLength", "maxMB", "printWidthIn", "printHeightIn", "minDPI", "min", "max", "step", "price", "priceChar", "minSel", "maxSel", "maxFiles"].indexOf(k) >= 0) v = v === "" ? undefined : Number(v);
           f[k] = v; if (k === "type") renderFields();
         });
       });
@@ -344,45 +453,100 @@
       d.querySelectorAll("[data-acc]").forEach(function (c) { c.onchange = function () { f.accept = Array.prototype.map.call(d.querySelectorAll("[data-acc]:checked"), function (x) { return x.dataset.acc; }); }; });
       d.querySelectorAll("[data-mv]").forEach(function (b) { b.onclick = function () { var j = i + Number(b.dataset.mv); if (j < 0 || j >= S.fields.length) return; var x = S.fields[i]; S.fields[i] = S.fields[j]; S.fields[j] = x; renderFields(); }; });
       condWire(d, f);
+      optsWire(d, f);
       d.querySelector("[data-rm]").onclick = function () { S.fields.splice(i, 1); renderFields(); };
       box.appendChild(d);
     });
   }
 
-  async function save() {
+  // Builds the metafield JSON from the editor (null = invalid, a toast explains why)
+  function buildCfg() {
     var lim = LIMITS[S.plan];
+    if (S.off && !S.current.store) return { off: true };
+    var bad = null;
     var clean = S.fields.filter(function (f) { return (f.label || "").trim(); }).map(function (f) {
-      var o = {}; Object.keys(f).forEach(function (k) { if (f[k] !== undefined && f[k] !== "" && f[k] !== false) o[k] = f[k]; });
+      var o = {}; Object.keys(f).forEach(function (k) { if (f[k] !== undefined && f[k] !== "" && f[k] !== false && f[k] !== null) o[k] = f[k]; });
       if (o.maxMB) o.maxMB = Math.min(o.maxMB, lim.mb);
+      if (CHO[o.type]) {
+        var n = (o.options || []).length;
+        if (!n) bad = bad || t.needOpts;
+        if ((o.options || []).some(function (x) { return !String(x || "").trim(); })) bad = bad || t.needLabels;
+        o.options = (o.options || []).map(function (x) { return String(x).trim(); });
+        ["prices", "colors", "images"].forEach(function (k) {
+          if (!o[k]) return; var a = o[k].slice(0, n); while (a.length < n) a.push(k === "prices" ? 0 : "");
+          a = a.map(function (x) { return k === "prices" ? (Number(x) > 0 ? Math.round(Number(x) * 100) / 100 : 0) : (x || ""); });
+          if (a.every(function (x) { return !x; })) delete o[k]; else o[k] = a;
+        });
+        if (o.type !== "swatch") delete o.colors; if (o.type !== "imgswatch") delete o.images;
+        if (o.i18n && o.i18n[OTHER] && o.i18n[OTHER].options) { var oo = o.i18n[OTHER].options.slice(0, n).map(function (x) { return x || ""; }); if (oo.some(Boolean)) o.i18n[OTHER].options = oo; else delete o.i18n[OTHER].options; }
+        delete o.price; delete o.priceChar;
+      } else { delete o.options; delete o.prices; delete o.colors; delete o.images; }
+      if (o.type !== "text" && o.type !== "textarea") delete o.priceChar;
+      if (o.type !== "multi") { delete o.minSel; delete o.maxSel; }
+      if (o.type !== "file") delete o.maxFiles;
+      if (STAT[o.type]) { delete o.required; delete o.price; }
       if (o.showIf) {
-        var i = S.fields.indexOf(f), src = S.fields.slice(0, i).filter(function (p) { return p.id === o.showIf.id && p.type !== "file"; })[0];
+        var i = S.fields.indexOf(f), src = S.fields.slice(0, i).filter(function (p) { return p.id === o.showIf.id && p.type !== "file" && !STAT[p.type]; })[0];
         if (!src) delete o.showIf;
-        else { o.showIf = { id: src.id, v: (src.type === "select" || src.type === "radio") ? o.showIf.v : undefined, not: o.showIf.not || undefined }; }
+        else { o.showIf = { id: src.id, v: CHO[src.type] ? o.showIf.v : undefined, not: o.showIf.not || undefined }; }
       }
       if (o.i18n) { Object.keys(o.i18n).forEach(function (k) { if (!Object.keys(o.i18n[k] || {}).length) delete o.i18n[k]; }); if (!Object.keys(o.i18n).length) delete o.i18n; }
       return o;
     });
-    if (clean.length > lim.fields) return toast(fmt(t.limit, { f: lim.fields }));
-    if (clean.some(function (f) { return (f.type === "select" || f.type === "radio") && !(f.options || []).length; })) return toast(t.needOpts);
+    if (bad) { toast(bad); return null; }
+    if (clean.filter(function (f) { return !STAT[f.type]; }).length > lim.fields) { toast(fmt(t.limit, { f: lim.fields })); return null; }
     var i18n = Object.assign({}, S.extraI18n || {});
     if (S.titleOther.trim()) i18n[OTHER] = Object.assign({}, i18n[OTHER] || {}, { title: S.titleOther.trim() }); else if (i18n[OTHER]) delete i18n[OTHER].title;
     Object.keys(i18n).forEach(function (k) { if (!Object.keys(i18n[k] || {}).length) delete i18n[k]; });
-    var cfg = { v: 2, title: S.title, fields: clean }; if (Object.keys(i18n).length) cfg.i18n = i18n;
+    var cfg = { v: 3, title: S.title, fields: clean }; if (Object.keys(i18n).length) cfg.i18n = i18n;
     if (S.free.on) {
       var F = {}; Object.keys(S.free).forEach(function (k) { var v = S.free[k]; if (k !== "on" && v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)) F[k] = v; });
       if (F.i18n) { Object.keys(F.i18n).forEach(function (k) { if (!Object.keys(F.i18n[k] || {}).length) delete F.i18n[k]; }); if (!Object.keys(F.i18n).length) delete F.i18n; }
-      if (F.text === false && F.files === false) return toast(t.frNeed);
+      if (F.text === false && F.files === false) { toast(t.frNeed); return null; }
+      if (!(F.price > 0)) delete F.price;
       cfg.free = F;
     }
+    return cfg;
+  }
+  async function setMeta(list) {
+    for (var i = 0; i < list.length; i += 25) {
+      var r = await gql("mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ message } } }", { m: list.slice(i, i + 25) });
+      var errs = r.metafieldsSet.userErrors; if (errs.length) throw new Error(errs[0].message);
+    }
+  }
+  async function save() {
+    var cfg = buildCfg(); if (!cfg) return;
     var btn = $("save"); btn.disabled = true;
     try {
-      var r = await gql("mutation($m:[MetafieldsSetInput!]!){ metafieldsSet(metafields:$m){ userErrors{ message } } }",
-        { m: [{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: JSON.stringify(cfg) }] });
-      var errs = r.metafieldsSet.userErrors; if (errs.length) throw new Error(errs[0].message);
+      var val = JSON.stringify(cfg);
+      if (S.current.store) {
+        var empty = !cfg.free && !cfg.fields.length, m = [];
+        if (empty) {
+          var dm = [{ ownerId: S.shopId, namespace: "sendart", key: "default" }]; if (S.ctId) dm.push({ ownerId: S.ctId, namespace: "sendart", key: "default" });
+          await gql("mutation($m:[MetafieldIdentifierInput!]!){ metafieldsDelete(metafields:$m){ userErrors{ message } } }", { m: dm });
+        } else {
+          m.push({ ownerId: S.shopId, namespace: "sendart", key: "default", type: "json", value: val });
+          if (S.ctId) m.push({ ownerId: S.ctId, namespace: "sendart", key: "default", type: "json", value: val });
+          await setMeta(m);
+        }
+        S.storeCfg = empty ? null : cfg; S.storeItem.metafield = empty ? null : { value: val };
+      } else await setMeta([{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: val }]);
       toast(t.saved); await loadProducts($("q").value);
-      var p = S.products.filter(function (x) { return x.id === S.current.id; })[0]; if (p) open(p);
+      if (S.current.store) open(S.storeItem);
+      else { var p = S.products.filter(function (x) { return x.id === S.current.id; })[0]; if (p) open(p); }
     } catch (e) { toast(t.saveErr + e.message); }
     btn.disabled = false;
+  }
+  // Same form on many products in one go (App Bridge product picker)
+  async function copyTo() {
+    var cfg = buildCfg(); if (!cfg) return;
+    var picked = await shopify.resourcePicker({ type: "product", multiple: true, filter: { variants: false } });
+    if (!picked || !picked.length) return;
+    try {
+      var val = JSON.stringify(cfg);
+      await setMeta(picked.map(function (p) { return { ownerId: p.id, namespace: "sendart", key: "fields", type: "json", value: val }; }).concat([{ ownerId: S.current.id, namespace: "sendart", key: "fields", type: "json", value: val }]));
+      toast(fmt(t.copied, { n: picked.length })); await loadProducts($("q").value);
+    } catch (e) { toast(t.saveErr + e.message); }
   }
 
   var tmr; $("q").addEventListener("input", function (e) { clearTimeout(tmr); tmr = setTimeout(function () { loadProducts(e.target.value); }, 300); });
