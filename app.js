@@ -231,8 +231,8 @@
     }
     await loadSets();
     renderList();
-    // Merchants who already have sets land on Option sets; new ones on Home (the 3 steps)
-    go(SETS.sets.length ? "sets" : "home");
+    // The panel always opens on Home; merchants move to other sections from the menu
+    go("home");
     if (SETS.sets.length && SETS.plan !== S.plan) { try { await compile(); } catch (e) { console.warn("SendArt plan sync", e); } } else autoSync();
   }
 
